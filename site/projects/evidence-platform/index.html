@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genomic evidence platform — Ahmed Wagdy</title>
+<meta name="description" content="A multi-tenant evidence platform for All In Functional Health: ranked variants, research and evidence profiles. Bulk loads six times faster.">
+<meta property="og:title" content="Genomic evidence platform — Ahmed Wagdy">
+<meta property="og:description" content="A multi-tenant evidence platform for All In Functional Health: ranked variants, research and evidence profiles. Bulk loads six times faster.">
+<meta property="og:image" content="/img/myface.jpg">
+<meta name="theme-color" content="#0e1111">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="subbar">
+  <nav class="bar" aria-label="Main">
+    <a class="wm" href="/">Ahmed Wagdy</a>
+    <div class="tab"><a href="/#kubeiq">KubeiQ</a><a href="/#work">Work</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a><a href="/#experience">Experience</a><a href="/#letters">Letters</a></div>
+    <a class="act" href="#contact">Contact</a>
+  </nav>
+</div>
+
+<main id="top">
+<header class="title entry">
+  <div>
+    <p class="stand">For any gene or disease: ranked variants, related research and an evidence profile for each study.</p>
+    <p class="meta"><a class="link" href="/projects">Projects</a> · Case study</p>
+  </div>
+  <h1><span class="ln"><span>Genomic evidence platform</span></span></h1>
+</header>
+
+<article class="paper post" aria-label="Genomic evidence platform">
+  <div class="body">
+    <div class="side r"><dl class="facts"><dt>Client</dt><dd>All In Functional Health, USA</dd><dt>Role</dt><dd>AI Automation &amp; Full-Stack Engineer (contract), Jul–Oct 2026</dd><dt>Stack</dt><dd>Python, Flask, Supabase, PostgreSQL, Railway, Next.js, TypeScript</dd></dl></div>
+    <div class="prose">
+
+<h2>The problem</h2>
+<p>A US health company needed evidence for genes and diseases pulled from public biomedical sources, scored, and kept traceable, with sensitive data protected.</p>
+<h2>What I built</h2>
+<ul>
+<li><b>Pipelines.</b> Automated ingestion from nine public biomedical APIs and datasets, risk scoring per variant, full-text papers as XML, JSON or PDF, strict provenance for every record.</li>
+<li><b>LLM stage.</b> Classifies each study, cached on model and prompt version so re-runs return the same answer at no extra cost.</li>
+<li><b>Security.</b> PostgreSQL row-level security, service-role-only access, private buckets with insert-only upload policies, time-limited signed URLs.</li>
+<li><b>Intake apps.</b> Three patient intake apps in Next.js and TypeScript with Zod validation across about 90 fields.</li>
+</ul>
+<h2>Result</h2>
+<p>Loading 644,000 rows went from 2 h 30 min to 25 min, using streaming parsers, chunked PostgreSQL COPY with a commit per chunk and indexes built after the load.</p>
+<p><a class="link" href="/projects">All projects</a></p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer id="contact">
+  <div class="cta">
+    <h2 class="r">Tell me about your system</h2>
+    <p class="r">Open to platform, DevOps and MLOps roles, remote or in Cairo.</p>
+    <div class="actions r">
+      <a class="btn" href="mailto:ahmedwagdymohy@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20role">ahmedwagdymohy@gmail.com</a>
+      <a class="link" href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a>
+      <a class="link" href="/cv">CV (PDF)</a>
+    </div>
+  </div>
+  <div class="fcols">
+    <div><span>Write</span><a href="mailto:ahmedwagdymohy@gmail.com">ahmedwagdymohy@gmail.com</a></div>
+    <div><span>Call</span><a href="tel:+201003207939">+20 10032 07939</a></div>
+    <div><span>Elsewhere</span><a href="https://github.com/Ahmedwagdymohy">GitHub</a><a href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a></div>
+    <div><span>Pages</span><a href="/">Home</a><a href="/cv">CV</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a></div>
+  </div>
+  <svg class="wordmark" viewBox="0 0 1000 124" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
+  <p class="credits">© 2026 Ahmed Wagdy Mohy.</p>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripts — Ahmed Wagdy</title>
+<meta name="description" content="Handy, short scripts for setting up Linux servers, Docker, Kubernetes tooling and a macOS dev machine.">
+<meta property="og:title" content="Scripts — Ahmed Wagdy">
+<meta property="og:description" content="Handy, short scripts for setting up Linux servers, Docker, Kubernetes tooling and a macOS dev machine.">
+<meta property="og:image" content="/img/myface.jpg">
+<meta name="theme-color" content="#0e1111">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="subbar">
+  <nav class="bar" aria-label="Main">
+    <a class="wm" href="/">Ahmed Wagdy</a>
+    <div class="tab"><a href="/#kubeiq">KubeiQ</a><a href="/#work">Work</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a><a href="/#experience">Experience</a><a href="/#letters">Letters</a></div>
+    <a class="act" href="#contact">Contact</a>
+  </nav>
+</div>
+
+<main id="top">
+<header class="title sub">
+  <div>
+    <p class="stand">Handy scripts for setting up machines and getting to work. Read before you run: each one is short on purpose.</p>
+  </div>
+  <h1><span class="ln"><span>Scripts</span></span></h1>
+</header>
+
+<section class="paper idx" aria-label="Scripts">
+  <section class="cat r" id="ubuntu-baseline" aria-labelledby="h-ubuntu-baseline">
+    <div><h2 id="h-ubuntu-baseline">Ubuntu server baseline</h2><p class="cap">Ubuntu 22.04 / 24.04 · run as a sudo user</p></div>
+    <div class="script">
+      <p>A fresh Ubuntu server: patched, the usual tools, a firewall that only allows SSH, automatic security updates.</p>
+      <div class="kq-install">
+        <div class="term" data-ui><pre><code>set -euo pipefail
+sudo apt-get update &amp;&amp; sudo apt-get -y upgrade
+sudo apt-get install -y curl git jq htop tmux unzip ufw unattended-upgrades
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow OpenSSH
+sudo ufw --force enable
+sudo dpkg-reconfigure -f noninteractive unattended-upgrades</code></pre></div>
+        <button type="button" class="copy" data-copy="set -euo pipefail&#10;sudo apt-get update &amp;&amp; sudo apt-get -y upgrade&#10;sudo apt-get install -y curl git jq htop tmux unzip ufw unattended-upgrades&#10;sudo ufw default deny incoming&#10;sudo ufw default allow outgoing&#10;sudo ufw allow OpenSSH&#10;sudo ufw --force enable&#10;sudo dpkg-reconfigure -f noninteractive unattended-upgrades">Copy</button>
+      </div>
+    </div>
+  </section>
+  <section class="cat r" id="docker-ubuntu" aria-labelledby="h-docker-ubuntu">
+    <div><h2 id="h-docker-ubuntu">Docker Engine on Ubuntu</h2><p class="cap">Ubuntu · from docs.docker.com</p></div>
+    <div class="script">
+      <p>Docker from Docker’s own apt repository, with the Compose plugin. Log out and in after, so the group change applies.</p>
+      <div class="kq-install">
+        <div class="term" data-ui><pre><code>set -euo pipefail
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+echo &quot;deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release &amp;&amp; echo &quot;${UBUNTU_CODENAME:-$VERSION_CODENAME}&quot;) stable&quot; | sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo usermod -aG docker &quot;$USER&quot;</code></pre></div>
+        <button type="button" class="copy" data-copy="set -euo pipefail&#10;sudo apt-get update&#10;sudo apt-get install -y ca-certificates curl&#10;sudo install -m 0755 -d /etc/apt/keyrings&#10;sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc&#10;sudo chmod a+r /etc/apt/keyrings/docker.asc&#10;echo &quot;deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release &amp;&amp; echo &quot;${UBUNTU_CODENAME:-$VERSION_CODENAME}&quot;) stable&quot; | sudo tee /etc/apt/sources.list.d/docker.list &gt; /dev/null&#10;sudo apt-get update&#10;sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin&#10;sudo usermod -aG docker &quot;$USER&quot;">Copy</button>
+      </div>
+    </div>
+  </section>
+  <section class="cat r" id="kube-toolbelt-linux" aria-labelledby="h-kube-toolbelt-linux">
+    <div><h2 id="h-kube-toolbelt-linux">Kubernetes toolbelt on Linux</h2><p class="cap">Linux x86_64</p></div>
+    <div class="script">
+      <p>kubectl and Helm, straight from their official sources. Change amd64 to arm64 on ARM machines.</p>
+      <div class="kq-install">
+        <div class="term" data-ui><pre><code>set -euo pipefail
+cd &quot;$(mktemp -d)&quot;
+curl -fsSLO &quot;https://dl.k8s.io/release/$(curl -fsSL https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl&quot;
+sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+kubectl version --client &amp;&amp; helm version</code></pre></div>
+        <button type="button" class="copy" data-copy="set -euo pipefail&#10;cd &quot;$(mktemp -d)&quot;&#10;curl -fsSLO &quot;https://dl.k8s.io/release/$(curl -fsSL https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl&quot;&#10;sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl&#10;curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash&#10;kubectl version --client &amp;&amp; helm version">Copy</button>
+      </div>
+    </div>
+  </section>
+  <section class="cat r" id="macos-dev-machine" aria-labelledby="h-macos-dev-machine">
+    <div><h2 id="h-macos-dev-machine">macOS dev machine</h2><p class="cap">macOS · Apple silicon or Intel</p></div>
+    <div class="script">
+      <p>Homebrew, then the command-line tools I reach for every day.</p>
+      <div class="kq-install">
+        <div class="term" data-ui><pre><code>set -euo pipefail
+command -v brew &gt;/dev/null || /bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;
+brew install git gh jq yq kubectl helm k9s kubectx awscli
+brew install --cask docker google-cloud-sdk</code></pre></div>
+        <button type="button" class="copy" data-copy="set -euo pipefail&#10;command -v brew &gt;/dev/null || /bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;&#10;brew install git gh jq yq kubectl helm k9s kubectx awscli&#10;brew install --cask docker google-cloud-sdk">Copy</button>
+      </div>
+    </div>
+  </section>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="cta">
+    <h2 class="r">Tell me about your system</h2>
+    <p class="r">Open to platform, DevOps and MLOps roles, remote or in Cairo.</p>
+    <div class="actions r">
+      <a class="btn" href="mailto:ahmedwagdymohy@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20role">ahmedwagdymohy@gmail.com</a>
+      <a class="link" href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a>
+      <a class="link" href="/cv">CV (PDF)</a>
+    </div>
+  </div>
+  <div class="fcols">
+    <div><span>Write</span><a href="mailto:ahmedwagdymohy@gmail.com">ahmedwagdymohy@gmail.com</a></div>
+    <div><span>Call</span><a href="tel:+201003207939">+20 10032 07939</a></div>
+    <div><span>Elsewhere</span><a href="https://github.com/Ahmedwagdymohy">GitHub</a><a href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a></div>
+    <div><span>Pages</span><a href="/">Home</a><a href="/cv">CV</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a></div>
+  </div>
+  <svg class="wordmark" viewBox="0 0 1000 124" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
+  <p class="credits">© 2026 Ahmed Wagdy Mohy.</p>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>

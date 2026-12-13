@@ -1,0 +1,35 @@
+{
+  "categories": [
+    {
+      "id": "build-logs",
+      "title": "Build logs",
+      "blurb": "How a project actually got built: decisions, dead ends, what shipped."
+    },
+    {
+      "id": "runbooks",
+      "title": "Startup scripts & runbooks",
+      "blurb": "Copy-paste setup and the steps for when things break."
+    },
+    {
+      "id": "notes",
+      "title": "Short technical notes",
+      "blurb": "One idea, one page. Things I learned and wanted to keep."
+    }
+  ],
+  "posts": [
+    {
+      "slug": "kubeiq-build-log",
+      "title": "Building KubeiQ: an AI that explains why your pods break",
+      "summary": "Build log for the open-source, self-hosted AI for Kubernetes operations.",
+      "date": "2026-12-13",
+      "category": "build-logs"
+    },
+    {
+      "slug": "agentic-team-from-your-phone",
+      "title": "How to build an agentic team using only your phone",
+      "summary": "Running a team of AI agents end to end from a phone, no laptop.",
+      "date": "2026-12-13",
+      "category": "notes"
+    }
+  ]
+}

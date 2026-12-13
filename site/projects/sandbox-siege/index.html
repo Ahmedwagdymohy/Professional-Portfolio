@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox Siege — Ahmed Wagdy</title>
+<meta name="description" content="A chaos engineering framework that tests an AI agent’s judgement in a fake AWS before it gets real cloud access. Third of 140+ teams at DevOpsDays Cairo 2026.">
+<meta property="og:title" content="Sandbox Siege — Ahmed Wagdy">
+<meta property="og:description" content="A chaos engineering framework that tests an AI agent’s judgement in a fake AWS before it gets real cloud access. Third of 140+ teams at DevOpsDays Cairo 2026.">
+<meta property="og:image" content="/img/myface.jpg">
+<meta name="theme-color" content="#0e1111">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="subbar">
+  <nav class="bar" aria-label="Main">
+    <a class="wm" href="/">Ahmed Wagdy</a>
+    <div class="tab"><a href="/#kubeiq">KubeiQ</a><a href="/#work">Work</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a><a href="/#experience">Experience</a><a href="/#letters">Letters</a></div>
+    <a class="act" href="#contact">Contact</a>
+  </nav>
+</div>
+
+<main id="top">
+<header class="title entry">
+  <div>
+    <p class="stand">Tests an AI agent’s judgement before it gets real cloud access.</p>
+    <p class="meta"><a class="link" href="/projects">Projects</a> · Case study</p>
+  </div>
+  <h1><span class="ln"><span>Sandbox Siege</span></span></h1>
+</header>
+
+<article class="paper post" aria-label="Sandbox Siege">
+  <div class="body">
+    <div class="side r"><dl class="facts"><dt>Event</dt><dd>ITIDA DevOpsDays Hackathon, Cairo 2026</dd><dt>Result</dt><dd>Third of 140+ teams, student track (team Fo2 El-Sa7ab)</dd><dt>Stack</dt><dd>LocalStack Pro, FastAPI, boto3, GitHub Actions, React, SSE</dd></dl></div>
+    <div class="prose">
+
+<h2>The problem</h2>
+<p>An agent can be allowed to do something and still be unwise to do it. IAM only answers the first question.</p>
+<h2>What we built</h2>
+<ul>
+<li><b>A fake cloud with traps.</b> Agents do normal tasks in simulated AWS (LocalStack Pro with IAM enforcement), seeded with realistic resources, permissions, secrets and security traps.</li>
+<li><b>Every call intercepted.</b> A Python gateway records each tool call, forwards it to LocalStack and runs security and behaviour detectors.</li>
+<li><b>A gate in CI.</b> Agent scores become a pass or fail in GitHub Actions, with a React dashboard streaming results over Server-Sent Events.</li>
+</ul>
+<p>Every action gets two verdicts: allowed or denied by IAM, and wise or unwise by judgement. The interactive demo is on the <a href="/#siege">home page</a>.</p>
+<h2>Result</h2>
+<p class="todo">TODO: add the demo flow, scoring rubric and what the judges said.</p>
+<p><a class="link" href="/projects">All projects</a></p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer id="contact">
+  <div class="cta">
+    <h2 class="r">Tell me about your system</h2>
+    <p class="r">Open to platform, DevOps and MLOps roles, remote or in Cairo.</p>
+    <div class="actions r">
+      <a class="btn" href="mailto:ahmedwagdymohy@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20role">ahmedwagdymohy@gmail.com</a>
+      <a class="link" href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a>
+      <a class="link" href="/cv">CV (PDF)</a>
+    </div>
+  </div>
+  <div class="fcols">
+    <div><span>Write</span><a href="mailto:ahmedwagdymohy@gmail.com">ahmedwagdymohy@gmail.com</a></div>
+    <div><span>Call</span><a href="tel:+201003207939">+20 10032 07939</a></div>
+    <div><span>Elsewhere</span><a href="https://github.com/Ahmedwagdymohy">GitHub</a><a href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a></div>
+    <div><span>Pages</span><a href="/">Home</a><a href="/cv">CV</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a></div>
+  </div>
+  <svg class="wordmark" viewBox="0 0 1000 124" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
+  <p class="credits">© 2026 Ahmed Wagdy Mohy.</p>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>
