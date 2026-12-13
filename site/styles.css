@@ -420,7 +420,7 @@ html:not(.js) .r{opacity:1;transform:none}
 }
 
 /* ---------- menu button (phones only; the tab strip is hidden there) ---------- */
-.bar .menu{display:none;background:var(--accent);color:var(--accent-ink);border:0;padding:15px 20px;cursor:pointer;font-weight:500}
+.bar .menu{display:none;-webkit-appearance:none;appearance:none;border-radius:0;background-color:var(--accent);color:var(--accent-ink);border:0;padding:15px 20px;cursor:pointer;font:inherit;font-weight:500;line-height:inherit}
 @media (max-width:900px){
   .bar,.subbar .bar{position:relative;z-index:5}
   .bar .act{margin-left:auto}
