@@ -102,7 +102,7 @@ group('.who button', (i) => {
 
 // copy the install command
 document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; b.classList.add('done'); }
+  try { await navigator.clipboard.writeText(b.dataset.copy ?? b.previousElementSibling.textContent); b.textContent = 'Copied'; b.classList.add('done'); }
   catch { b.textContent = 'Select and copy'; }
   setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 2000);
 }));
