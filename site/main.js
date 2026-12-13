@@ -106,3 +106,12 @@ document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', as
   catch { b.textContent = 'Select and copy'; }
   setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 2000);
 }));
+
+// phone menu: toggle the link list, close on link tap or Escape
+const bar = document.querySelector('.bar'), menu = bar && bar.querySelector('.menu');
+if (menu) {
+  const set = (open) => { bar.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); menu.textContent = open ? 'Close' : 'Menu'; };
+  menu.addEventListener('click', () => set(!bar.classList.contains('open')));
+  bar.querySelectorAll('.tab a').forEach((a) => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+}

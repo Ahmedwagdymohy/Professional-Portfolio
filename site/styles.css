@@ -418,3 +418,13 @@ html:not(.js) .r{opacity:1;transform:none}
   .post .side{margin-bottom:32px}
   .title.sub,.title.entry{padding-top:48px}
 }
+
+/* ---------- menu button (phones only; the tab strip is hidden there) ---------- */
+.bar .menu{display:none;background:var(--accent);color:var(--accent-ink);border:0;padding:15px 20px;cursor:pointer;font-weight:500}
+@media (max-width:900px){
+  .bar,.subbar .bar{position:relative;z-index:5}
+  .bar .act{margin-left:auto}
+  .bar .menu{display:block}
+  .bar.open .tab{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;width:auto;min-width:0;padding:8px 20px 16px;font-size:var(--lead)}
+  .bar.open .tab a{padding:12px 0}
+}
