@@ -25,3 +25,5 @@ To add a category, add an entry to `categories` in `posts.json`.
 
 - `/projects`: hand-written pages in `site/projects/<slug>/`; add a card to `site/projects/index.html`.
 - `/scripts`: copy a `<section class="cat r">` block in `site/scripts/index.html`; the Copy button copies the code block's text.
+
+Note: pages load `styles.css?v=N` and `main.js?v=N` (browsers cache them up to 4 hours). After changing either file, bump N in every page and in `templates/post.html`.
