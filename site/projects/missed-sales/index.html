@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missed Sales — Ahmed Wagdy</title>
+<meta name="description" content="A till records what you sold. Missed Sales records what customers asked for and didn’t get.">
+<meta property="og:title" content="Missed Sales — Ahmed Wagdy">
+<meta property="og:description" content="A till records what you sold. Missed Sales records what customers asked for and didn’t get.">
+<meta property="og:image" content="/img/myface.jpg">
+<meta name="theme-color" content="#0e1111">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=5">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="subbar">
+  <nav class="bar" aria-label="Main">
+    <a class="wm" href="/">Ahmed Wagdy</a>
+    <div class="tab" id="site-nav"><a href="/#kubeiq">KubeiQ</a><a href="/#work">Work</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a><a href="/#experience">Experience</a><a href="/#letters">Letters</a></div>
+    <a class="act" href="#contact">Contact</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </nav>
+</div>
+
+<main id="top">
+<header class="title entry">
+  <div>
+    <p class="stand">A till records what you sold. Missed Sales records what customers asked for and didn’t get.</p>
+    <p class="meta"><a class="link" href="/projects">All projects</a></p>
+  </div>
+  <h1><span class="ln"><span>Missed Sales</span></span></h1>
+</header>
+
+<article class="paper post" aria-label="Missed Sales">
+  <div class="body">
+    <div class="side r"><dl class="facts"><dt>Built with</dt><dd>Ghassan Elgendy</dd><dt>For</dt><dd>An AWS Amplify hackathon, 2026</dd><dt>Links</dt><dd><a class="link" href="https://missed-sales.amplify.app">Live app</a>, <a class="link" href="https://github.com/Ahmedwagdymohy/missed-sales">code</a></dd></dl></div>
+    <div class="prose">
+<p><img src="/img/missed-sales.jpg" alt="Missed Sales: a till receipt with an extra line for the oat milk latte the shop could not sell" width="1200" height="675"></p>
+<h2>The problem</h2>
+<p>A customer asks for oat milk. “Sorry, we don’t have it.” They leave. The till never sees that moment, so the same request can be turned away for weeks and nobody can say what it cost.</p>
+<h2>What we built</h2>
+<ul>
+<li><b>A counter with no login.</b> Staff scan a QR code, then type the request or say it in one of eight languages. Each request is saved on the phone first, so a dropped connection doesn’t lose it and a retry doesn’t count it twice.</li>
+<li><b>One item, many spellings.</b> “Almond croissant”, “كرواسون لوز” and “croissant amande” should be one line. A hand-written starter list and close spelling do the cheap work; Amazon Bedrock is wired in for what letters can’t match.</li>
+<li><b>A decision, not a dashboard.</b> Lost money is requests times price. The owner sees what to stock first and gets a supplier list to send.</li>
+<li><b>It checks itself.</b> When an item is stocked, the app compares requests before and after.</li>
+</ul>
+<h2>What went wrong</h2>
+<p>Our new AWS account had a Bedrock quota of zero, and at first the app hid it: it said AI was on and quietly fell back. We changed it to report whether Bedrock answered the last call. That pushed us to make the app useful with no AI at all.</p>
+<h2>Try it</h2>
+<p>Ask for something at <a href="https://missed-sales.amplify.app/c/cafe-nour">the sample café’s counter</a>, then open <a href="https://missed-sales.amplify.app/demo">the owner’s week</a>. The café and its prices are invented sample data.</p>
+    </div>
+  </div>
+</article>
+
+<a class="next blockpage" href="/projects/keda-autoscaling/"><span>Next project</span><b>Event-driven autoscaling</b></a>
+</main>
+
+<footer id="contact">
+  <div class="cta">
+    <h2 class="r">Tell me about your system</h2>
+    <p class="r">Open to platform, DevOps and MLOps roles, remote or in Cairo.</p>
+    <div class="actions r">
+      <a class="btn" href="mailto:ahmedwagdymohy@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20role">ahmedwagdymohy@gmail.com</a>
+      <a class="link" href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a>
+      <a class="link" href="/cv">CV (PDF)</a>
+    </div>
+  </div>
+  <div class="fcols">
+    <div><span>Write</span><a href="mailto:ahmedwagdymohy@gmail.com">ahmedwagdymohy@gmail.com</a></div>
+    <div><span>Call</span><a href="tel:+201003207939">+20 10032 07939</a></div>
+    <div><span>Elsewhere</span><a href="https://github.com/Ahmedwagdymohy">GitHub</a><a href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a></div>
+    <div><span>Pages</span><a href="/">Home</a><a href="/cv">CV</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a></div>
+  </div>
+  <svg class="wordmark" viewBox="0 0 1000 146" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
+  <p class="credits">© 2026 Ahmed Wagdy Mohy.</p>
+</footer>
+
+<script src="/main.js?v=5" defer></script>
+</body>
+</html>

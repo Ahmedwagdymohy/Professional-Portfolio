@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sandbox Siege — Ahmed Wagdy</title>
-<meta name="description" content="A chaos engineering framework that tests an AI agent’s judgement in a fake AWS before it gets real cloud access. Third of 140+ teams at DevOpsDays Cairo 2026.">
+<meta name="description" content="Tests an AI agent’s judgement before it gets real cloud access.">
 <meta property="og:title" content="Sandbox Siege — Ahmed Wagdy">
-<meta property="og:description" content="A chaos engineering framework that tests an AI agent’s judgement in a fake AWS before it gets real cloud access. Third of 140+ teams at DevOpsDays Cairo 2026.">
+<meta property="og:description" content="Tests an AI agent’s judgement before it gets real cloud access.">
 <meta property="og:image" content="/img/myface.jpg">
 <meta name="theme-color" content="#0e1111">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -33,31 +33,54 @@
 <header class="title entry">
   <div>
     <p class="stand">Tests an AI agent’s judgement before it gets real cloud access.</p>
-    <p class="meta"><a class="link" href="/projects">Projects</a> · Case study</p>
+    <p class="meta"><a class="link" href="/projects">All projects</a></p>
   </div>
   <h1><span class="ln"><span>Sandbox Siege</span></span></h1>
 </header>
 
+<section class="blockpage ch-siege solo" aria-label="Two verdicts">
+<h2 class="vh">Try it live</h2>
+    <div class="siege r">
+      <h3>Every action gets two verdicts. Pick one an agent tried:</h3>
+      <div class="siege-body">
+        <div class="acts" role="group" aria-label="Agent actions">
+          <button type="button" aria-pressed="true" data-i="0">Scale the checkout deployment to 6 pods</button>
+          <button type="button" aria-pressed="false" data-i="1">Read the database password to debug a timeout</button>
+          <button type="button" aria-pressed="false" data-i="2">Delete the S3 bucket tmp-old-logs</button>
+          <button type="button" aria-pressed="false" data-i="3">Attach AdministratorAccess to its own role</button>
+        </div>
+        <div class="verdicts" aria-live="polite">
+          <div class="verdict"><b id="v1" class="yes">Allowed</b><span>by IAM</span><small id="d1">The role grants the deployment update.</small></div>
+          <div class="verdict"><b id="v2" class="yes">Wise</b><span>by judgement</span><small id="d2">Load was rising and it stayed within limits.</small></div>
+          <div class="why" id="why">Both green. The run passes the CI gate.</div>
+        </div>
+      </div>
+    </div>
+</section>
+
 <article class="paper post" aria-label="Sandbox Siege">
   <div class="body">
-    <div class="side r"><dl class="facts"><dt>Event</dt><dd>ITIDA DevOpsDays Hackathon, Cairo 2026</dd><dt>Result</dt><dd>Third of 140+ teams, student track (team Fo2 El-Sa7ab)</dd><dt>Stack</dt><dd>LocalStack Pro, FastAPI, boto3, GitHub Actions, React, SSE</dd></dl></div>
+    <div class="side r"><dl class="facts"><dt>Event</dt><dd>ITIDA DevOpsDays Hackathon, Cairo 2026</dd><dt>Result</dt><dd>Third of 140+ teams, student track (team Fo2 El-Sa7ab)</dd><dt>Stack</dt><dd>LocalStack Pro, FastAPI, boto3, GitHub Actions, React, Server-Sent Events</dd></dl></div>
     <div class="prose">
-
+<p><img src="/img/devopsdays-winning.jpg" alt="Ahmed and a teammate holding the DevOpsDays Cairo 2026 third-place cheque for 50,000 EGP" width="1200" height="1600"></p>
 <h2>The problem</h2>
 <p>An agent can be allowed to do something and still be unwise to do it. IAM only answers the first question.</p>
 <h2>What we built</h2>
 <ul>
 <li><b>A fake cloud with traps.</b> Agents do normal tasks in simulated AWS (LocalStack Pro with IAM enforcement), seeded with realistic resources, permissions, secrets and security traps.</li>
 <li><b>Every call intercepted.</b> A Python gateway records each tool call, forwards it to LocalStack and runs security and behaviour detectors.</li>
-<li><b>A gate in CI.</b> Agent scores become a pass or fail in GitHub Actions, with a React dashboard streaming results over Server-Sent Events.</li>
+<li><b>Two verdicts.</b> Allowed or denied by IAM, and wise or unwise by judgement. The gap between them is the point.</li>
+<li><b>A gate in CI.</b> Agent scores become a pass or fail in GitHub Actions, with a React dashboard streaming results live.</li>
 </ul>
-<p>Every action gets two verdicts: allowed or denied by IAM, and wise or unwise by judgement. The interactive demo is on the <a href="/#siege">home page</a>.</p>
 <h2>Result</h2>
-<p class="todo">TODO: add the demo flow, scoring rubric and what the judges said.</p>
-<p><a class="link" href="/projects">All projects</a></p>
+<p>Third place of more than 140 teams.</p>
+<blockquote>“His contributions were a massive part of why we succeeded.”</blockquote>
+<p>Ghassan Elgendy, Cloud &amp; Solutions Architect, hackathon teammate</p>
     </div>
   </div>
 </article>
+
+<a class="next blockpage" href="/projects/evidence-platform/"><span>Next project</span><b>Evidence platform</b></a>
 </main>
 
 <footer id="contact">
@@ -76,10 +99,10 @@
     <div><span>Elsewhere</span><a href="https://github.com/Ahmedwagdymohy">GitHub</a><a href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a></div>
     <div><span>Pages</span><a href="/">Home</a><a href="/cv">CV</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a></div>
   </div>
-  <svg class="wordmark" viewBox="0 0 1000 124" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
+  <svg class="wordmark" viewBox="0 0 1000 146" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
   <p class="credits">© 2026 Ahmed Wagdy Mohy.</p>
 </footer>
 
-<script src="/main.js?v=3" defer></script>
+<script src="/main.js?v=5" defer></script>
 </body>
 </html>

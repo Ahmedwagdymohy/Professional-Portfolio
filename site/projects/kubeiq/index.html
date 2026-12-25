@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KubeiQ — Ahmed Wagdy</title>
-<meta name="description" content="Open-source, self-hosted AI for Kubernetes operations: find out why workloads break and get the exact command to fix them.">
+<meta name="description" content="Find out why your Kubernetes workloads break, and get the exact command to fix them.">
 <meta property="og:title" content="KubeiQ — Ahmed Wagdy">
-<meta property="og:description" content="Open-source, self-hosted AI for Kubernetes operations: find out why workloads break and get the exact command to fix them.">
+<meta property="og:description" content="Find out why your Kubernetes workloads break, and get the exact command to fix them.">
 <meta property="og:image" content="/img/myface.jpg">
 <meta name="theme-color" content="#0e1111">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -33,34 +33,109 @@
 <header class="title entry">
   <div>
     <p class="stand">Find out why your Kubernetes workloads break, and get the exact command to fix them.</p>
-    <p class="meta"><a class="link" href="/projects">Projects</a> · Case study</p>
+    <p class="meta"><a class="link" href="/projects">All projects</a></p>
   </div>
   <h1><span class="ln"><span>KubeiQ</span></span></h1>
 </header>
 
+<section class="blockpage ch-kq" aria-label="Live demo">
+<h2 class="vh">Try it live</h2>
+  <div class="kq-flow" id="clinic">
+    <h3 class="r">Eight broken workloads. Pick one and watch it get fixed.</h3>
+    <ol>
+      <li class="r"><b>Collect</b>Read-only collectors gather bounded evidence through the official Kubernetes Python client. Secrets are read as metadata only.</li>
+      <li class="r"><b>Redact</b>Passwords, tokens and keys are masked before anything can reach a model.</li>
+      <li class="r"><b>Detect</b>Deterministic detectors recognise known failures in seconds and group symptoms under one root cause.</li>
+      <li class="r"><b>Investigate</b>For the rest, a tool-calling agent checks logs, configs and related resources, with schema-validated output.</li>
+      <li class="r"><b>Fix</b>Commands are built from the evidence with your real names, plus the checks that prove the fix.</li>
+    </ol>
+    <div class="clinic r">
+      <div class="pods" role="group" aria-label="Broken workloads"></div>
+      <div class="case" aria-live="polite">
+        <p class="case-who"><b>report-worker</b><span>OOMKilled</span></p>
+        <p class="case-why">Memory limit 64Mi is too low for the container.</p>
+        <div class="term" data-ui><pre><code><span class="p">$</span> kubectl set resources deployment/report-worker -c worker --limits=memory=256Mi</code></pre></div>
+        <p class="case-end">Raise the limit to 256Mi and the worker stays up.</p>
+      </div>
+    </div>
+    <p class="cap r">A scripted replay. The failures are the real broken-workloads examples in the KubeiQ repository.</p>
+  </div>
+</section>
+
 <article class="paper post" aria-label="KubeiQ">
   <div class="body">
-    <div class="side r"><dl class="facts"><dt>Role</dt><dd>Creator and sole maintainer</dd><dt>Status</dt><dd>In progress, open source (Apache-2.0)</dd><dt>Stack</dt><dd>Python 3.12, FastAPI, Next.js, LiteLLM, Kubernetes client, Docker Compose</dd></dl></div>
+    <div class="side r"><dl class="facts"><dt>Role</dt><dd>Creator and sole maintainer</dd><dt>Status</dt><dd>In active development, open source (Apache-2.0)</dd><dt>Stack</dt><dd>Python 3.12, FastAPI, Next.js, LiteLLM, Kubernetes client, Docker Compose</dd></dl></div>
     <div class="prose">
-<p><a class="btn" href="https://github.com/Ahmedwagdymohy/KubeiQ">View KubeiQ on GitHub</a> <a class="link" href="https://github.com/Ahmedwagdymohy/KubeiQ#quick-start">Quick start</a></p>
 <h2>The problem</h2>
 <p>A pod is in CrashLoopBackOff at 3 a.m. You open a terminal, run describe, read events, pull previous logs, check the ConfigMap, then the Secret. It is the same walk every time.</p>
-<h2>What I built</h2>
-<p>KubeiQ does that walk for you and answers with one line naming the exact resource and setting, the evidence behind it, a confidence score, the commands to fix it and the checks that prove the fix. It has three parts: Cluster Doctor (troubleshooting agent), Cluster Map (a live picture of a namespace) and Cluster Manager (every resource kind, YAML, events and live logs).</p>
-<ul>
-<li><b>Collect:</b> read-only collectors gather bounded evidence. Secrets are read as metadata only.</li>
-<li><b>Redact:</b> passwords, tokens and keys are masked before anything reaches a model.</li>
-<li><b>Detect:</b> deterministic detectors recognise known failures in seconds.</li>
-<li><b>Investigate:</b> for the rest, a tool-calling agent with schema-validated output.</li>
-<li><b>Fix:</b> commands built from the evidence with your real names.</li>
-</ul>
-<h2>Result</h2>
-<p class="todo">TODO: add a real investigation (before/after), install count or feedback, and a link to the build log post.</p>
-<p>Read the <a href="/blog/kubeiq-build-log/">build log</a> for the decisions behind it.</p>
-<p><a class="link" href="/projects">All projects</a></p>
+<h2>What it gives you</h2>
+<p>KubeiQ does that walk and answers with one line naming the exact resource and setting, the evidence behind it, a confidence score, commands with your real names in them, and the checks that prove the fix worked.</p>
+<div class="term" data-ui><pre><code>payment  Deployment in kubeiq-demo     94% sure
+Environment variable DATABASE_URL is missing
+
+<span class="p">$</span> kubectl set env deployment/payment DATABASE_URL=&lt;database-url&gt; -c app -n kubeiq-demo
+<span class="p">$</span> kubectl rollout status deployment/payment -n kubeiq-demo --timeout=120s</code></pre></div>
+<h2>How I know it works</h2>
+<p>The repository holds 18 deliberately broken workloads. Before a release, an end-to-end test on a kind cluster checks that each one gets the right root cause and a working fix command, with no model involved. The <a href="/blog/kubeiq-build-log/">build log</a> tells the story behind it, including what broke.</p>
+<h2>Try it</h2>
+<p>You need Docker, git and a kubeconfig.</p>
+<div class="term" data-ui><pre><code><span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/Ahmedwagdymohy/KubeiQ/main/deploy/install.sh | sh</code></pre></div>
+<p><a class="btn" href="https://github.com/Ahmedwagdymohy/KubeiQ">View KubeiQ on GitHub</a></p>
     </div>
   </div>
 </article>
+
+<section class="blockpage ch-kq kq-more" aria-label="The products">
+<h2 class="vh">The three products</h2>
+  <figure class="kq-hero r">
+    <img src="/img/kubeiq-doctor-incident-dark.jpg" alt="KubeiQ Cluster Doctor: report-worker was OOMKilled because its 64Mi memory limit is too low, 92% sure, with the kubectl fix and the commands that verify it" width="1800" height="1063" loading="lazy">
+    <figcaption><b>Cluster Doctor.</b> The troubleshooting agent: root cause, fix, exact commands, the checks that prove the fix, why it happened and how to prevent it. Investigations stream live, and every result has a shareable link.</figcaption>
+  </figure>
+  <div class="kq-products">
+    <figure class="r">
+      <picture><source media="(max-width:900px)" srcset="/img/kubeiq-map-phone.jpg" width="612" height="460"><img src="/img/kubeiq-map-overview-dark.jpg" alt="KubeiQ Cluster Map: workloads in the kubeiq-demo namespace, broken ones outlined in red, 26 problems and 7 healthy" width="1600" height="936" loading="lazy"></picture>
+      <figcaption><b>Cluster Map.</b> A live picture of a namespace: every workload, pod, service, ingress, volume claim and config reference, how they connect, and which are broken, with a one-line reason. Investigate opens Cluster Doctor on it.</figcaption>
+    </figure>
+    <figure class="r">
+      <picture><source media="(max-width:900px)" srcset="/img/kubeiq-manager-phone.jpg" width="980" height="860"><img src="/img/kubeiq-manager-logs-dark.jpg" alt="KubeiQ Cluster Manager: pods in kube-system with live logs for a CoreDNS pod" width="1600" height="1000" loading="lazy"></picture>
+      <figcaption><b>Cluster Manager.</b> Every resource kind the cluster serves, custom resources included: YAML, events and live logs, even from the run before the last crash. Changes are opt-in, confirmed and audited.</figcaption>
+    </figure>
+  </div>
+
+  <div class="kq-facts">
+    <div class="kq-models r">
+      <h3>Any model, or none</h3>
+      <p>KubeiQ talks to models through LiteLLM, the same gateway I run at Incorta, so OpenAI, Anthropic, Gemini, Bedrock, Azure, OpenRouter and a local Ollama all work. Without a model it still finds known failures and gives the fix.</p>
+      <div class="tags" aria-label="Built with"><span>Python 3.12</span><span>FastAPI</span><span>Next.js</span><span>LiteLLM</span><span>Kubernetes client</span><span>Docker Compose</span><span>Apache-2.0</span></div>
+    </div>
+    <div class="r">
+      <h3>What it catches before any model runs</h3>
+      <table class="kq-table">
+        <caption class="vh">Failures recognised by deterministic detectors</caption>
+        <tr><td>Containers</td><td>CrashLoopBackOff, OOMKilled, missing env vars, failed init containers</td></tr>
+        <tr><td>Images</td><td>ImagePullBackOff, bad tags, registry auth</td></tr>
+        <tr><td>Config</td><td>Missing ConfigMaps, Secrets and keys</td></tr>
+        <tr><td>Scheduling</td><td>Pending pods, requests no node can fit</td></tr>
+        <tr><td>Health</td><td>Failing readiness and liveness probes</td></tr>
+        <tr><td>Rollouts</td><td>Stuck rollouts, failed Jobs</td></tr>
+        <tr><td>Network</td><td>Selectors that match no pods, DNS failures</td></tr>
+        <tr><td>Nodes</td><td>NotReady nodes</td></tr>
+      </table>
+    </div>
+    <div class="r">
+      <h3>Safe to point at production</h3>
+      <ul class="kq-sec">
+        <li><b>Read-only by default.</b> Ready-made RBAC needs only read access.</li>
+        <li><b>Secret values never read.</b> Secrets are fetched as metadata only.</li>
+        <li><b>Redaction before any model call.</b> Logs and evidence are masked first.</li>
+        <li><b>Changes are opt-in.</b> An admin switch, editors only, a confirmation and an audit record for every attempt.</li>
+        <li><b>Access by project.</b> Users see only their clusters and namespaces.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<a class="next blockpage" href="/projects/ai-gateway/"><span>Next project</span><b>AI Gateway</b></a>
 </main>
 
 <footer id="contact">
@@ -79,10 +154,10 @@
     <div><span>Elsewhere</span><a href="https://github.com/Ahmedwagdymohy">GitHub</a><a href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a></div>
     <div><span>Pages</span><a href="/">Home</a><a href="/cv">CV</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a></div>
   </div>
-  <svg class="wordmark" viewBox="0 0 1000 124" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
+  <svg class="wordmark" viewBox="0 0 1000 146" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
   <p class="credits">© 2026 Ahmed Wagdy Mohy.</p>
 </footer>
 
-<script src="/main.js?v=3" defer></script>
+<script src="/main.js?v=5" defer></script>
 </body>
 </html>

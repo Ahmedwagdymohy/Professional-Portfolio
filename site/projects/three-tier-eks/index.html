@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-tier app on EKS — Ahmed Wagdy</title>
+<meta name="description" content="A DevOps quiz app with a real front door, API and database on AWS.">
+<meta property="og:title" content="Three-tier app on EKS — Ahmed Wagdy">
+<meta property="og:description" content="A DevOps quiz app with a real front door, API and database on AWS.">
+<meta property="og:image" content="/img/myface.jpg">
+<meta name="theme-color" content="#0e1111">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=5">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="subbar">
+  <nav class="bar" aria-label="Main">
+    <a class="wm" href="/">Ahmed Wagdy</a>
+    <div class="tab" id="site-nav"><a href="/#kubeiq">KubeiQ</a><a href="/#work">Work</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a><a href="/#experience">Experience</a><a href="/#letters">Letters</a></div>
+    <a class="act" href="#contact">Contact</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </nav>
+</div>
+
+<main id="top">
+<header class="title entry">
+  <div>
+    <p class="stand">A DevOps quiz app with a real front door, API and database on AWS.</p>
+    <p class="meta"><a class="link" href="/projects">All projects</a></p>
+  </div>
+  <h1><span class="ln"><span>Three-tier app on EKS</span></span></h1>
+</header>
+
+<article class="paper post" aria-label="Three-tier app on EKS">
+  <div class="body">
+    <div class="side r"><dl class="facts"><dt>Stack</dt><dd>AWS EKS, RDS (PostgreSQL), Application Load Balancer, React, Flask, NGINX, Docker</dd><dt>Code</dt><dd><a class="link" href="https://github.com/Ahmedwagdymohy/3-Tier-Application-On-AWS-EKS">On GitHub</a></dd></dl></div>
+    <div class="prose">
+<h2>What it is</h2>
+<p>A web app that teaches DevOps through quizzes on Kubernetes, AWS, Docker, Jenkins and Linux. The quizzes are simple on purpose: the point is running all three tiers properly on Kubernetes.</p>
+<h2>How a request travels</h2>
+<p>An Application Load Balancer takes the request and an ingress sends it to the right service. React is served by NGINX, the API is Flask, and the data lives in PostgreSQL on RDS, outside the cluster.</p>
+<h2>What broke, and why</h2>
+<ul>
+<li><b>The API couldn’t reach the database.</b> The RDS security group didn’t allow the EKS nodes in on port 5432.</li>
+<li><b>The page couldn’t reach the API.</b> NGINX in the frontend container now forwards /api to the backend.</li>
+<li><b>The load balancer called the backend unhealthy.</b> It was checking a path the API didn’t serve, so the check moved to one that exists.</li>
+</ul>
+    </div>
+  </div>
+</article>
+
+<a class="next blockpage" href="/projects/qt-factory/"><span>Next project</span><b>Qt Factory</b></a>
+</main>
+
+<footer id="contact">
+  <div class="cta">
+    <h2 class="r">Tell me about your system</h2>
+    <p class="r">Open to platform, DevOps and MLOps roles, remote or in Cairo.</p>
+    <div class="actions r">
+      <a class="btn" href="mailto:ahmedwagdymohy@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20role">ahmedwagdymohy@gmail.com</a>
+      <a class="link" href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a>
+      <a class="link" href="/cv">CV (PDF)</a>
+    </div>
+  </div>
+  <div class="fcols">
+    <div><span>Write</span><a href="mailto:ahmedwagdymohy@gmail.com">ahmedwagdymohy@gmail.com</a></div>
+    <div><span>Call</span><a href="tel:+201003207939">+20 10032 07939</a></div>
+    <div><span>Elsewhere</span><a href="https://github.com/Ahmedwagdymohy">GitHub</a><a href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a></div>
+    <div><span>Pages</span><a href="/">Home</a><a href="/cv">CV</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a></div>
+  </div>
+  <svg class="wordmark" viewBox="0 0 1000 146" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
+  <p class="credits">© 2026 Ahmed Wagdy Mohy.</p>
+</footer>
+
+<script src="/main.js?v=5" defer></script>
+</body>
+</html>

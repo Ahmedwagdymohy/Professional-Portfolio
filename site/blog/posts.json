@@ -20,15 +20,15 @@
     {
       "slug": "kubeiq-build-log",
       "title": "Building KubeiQ: an AI that explains why your pods break",
-      "summary": "Build log for the open-source, self-hosted AI for Kubernetes operations.",
-      "date": "2026-12-13",
+      "summary": "Rules first, model second: the decisions, the one I reversed, and what broke on the way to 0.4.0.",
+      "date": "2026-12-25",
       "category": "build-logs"
     },
     {
       "slug": "agentic-team-from-your-phone",
       "title": "How to build an agentic team using only your phone",
-      "summary": "Running a team of AI agents end to end from a phone, no laptop.",
-      "date": "2026-12-13",
+      "summary": "Two assistants, a coding agent and a laptop at home. How a task moves, and what still breaks.",
+      "date": "2026-12-25",
       "category": "notes"
     }
   ]

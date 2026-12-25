@@ -4,19 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Building KubeiQ: an AI that explains why your pods break — Ahmed Wagdy</title>
-<meta name="description" content="Build log for the open-source, self-hosted AI for Kubernetes operations.">
+<meta name="description" content="Rules first, model second: the decisions, the one I reversed, and what broke on the way to 0.4.0.">
 <meta property="og:title" content="Building KubeiQ: an AI that explains why your pods break — Ahmed Wagdy">
-<meta property="og:description" content="Build log for the open-source, self-hosted AI for Kubernetes operations.">
+<meta property="og:description" content="Rules first, model second: the decisions, the one I reversed, and what broke on the way to 0.4.0.">
 <meta property="og:image" content="/img/myface.jpg">
 <meta name="theme-color" content="#0e1111">
-<meta name="robots" content="noindex"><!-- placeholder: remove when the post is final -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -33,8 +32,8 @@
 <main id="top">
 <header class="title entry">
   <div>
-    <p class="stand">Build log for the open-source, self-hosted AI for Kubernetes operations.</p>
-    <p class="meta"><a class="link" href="/blog">Blog</a> · Build logs · <time datetime="2026-12-13">2026-12-13</time></p>
+    <p class="stand">Rules first, model second: the decisions, the one I reversed, and what broke on the way to 0.4.0.</p>
+    <p class="meta"><a class="link" href="/blog">Blog</a> · Build logs · <time datetime="2026-12-25">2026-12-25</time></p>
   </div>
   <h1><span class="ln"><span>Building KubeiQ: an AI that explains why your pods break</span></span></h1>
 </header>
@@ -43,24 +42,42 @@
   <div class="body">
     <div class="side r"><p>Ahmed Wagdy<br>DevOps, platform and MLOps engineer, Cairo</p></div>
     <div class="prose">
-<p class="todo">PLACEHOLDER OUTLINE. Replace each section with your own words, then delete this line and the noindex meta tag in the page head.</p>
-<h2>Why I built it</h2>
-<p>A pod is in CrashLoopBackOff at 3 a.m. and the same walk follows: describe, events, previous logs, ConfigMap, Secret. KubeiQ is the open-source, self-hosted AI that does that walk for you.</p>
-<p class="todo">TODO: the moment that made you start. What were you doing before KubeiQ?</p>
-<h2>The shape of it</h2>
-<p>Collect, redact, detect, investigate, fix. Deterministic detectors handle known failures in seconds; a tool-calling agent handles the rest.</p>
-<p class="todo">TODO: architecture diagram and the one decision you would defend hardest.</p>
-<h2>Decisions that mattered</h2>
-<ul>
-<li>Read-only by default, secrets as metadata only, redaction before any model call.</li>
-<li>Any model through LiteLLM, or none.</li>
-<li class="todo">TODO: one decision you reversed, and why.</li>
-</ul>
-<h2>What broke</h2>
-<p class="todo">TODO: the worst bug or dead end, with the log line or command that showed it.</p>
-<h2>What is next</h2>
-<p class="todo">TODO: roadmap, and how to try it: <a href="https://github.com/Ahmedwagdymohy/KubeiQ#quick-start">quick start</a>.</p>
+<p>A pod is in CrashLoopBackOff at 3 a.m. You run describe, read the events, pull the previous logs, check the ConfigMap, then the Secret. The fix is usually one line. Finding it is the work. KubeiQ is my open-source attempt to hand that walk to a machine, and this is how it got built.</p>
 
+<h2>Nine days to 0.3.0</h2>
+<p>An earlier prototype worked with a single model provider. On 21 October 2026 I started again with a clean repository, and wrote the architecture and the first decision records before any code.</p>
+<ul>
+<li><b>21 October.</b> Backend and frontend skeletons.</li>
+<li><b>22 October.</b> Collectors, secret redaction, detectors, the agent and the first broken workloads to test against.</li>
+<li><b>23 October.</b> Cluster Map and Cluster Manager.</li>
+<li><b>24 October.</b> 0.1.0, with one install command.</li>
+<li><b>30 October.</b> 0.3.0, with one-command cluster connection and follow-up questions on any issue.</li>
+<li><b>25 December.</b> 0.4.0, which watches clusters on a schedule and shows the evidence behind every answer.</li>
+</ul>
+
+<h2>The decision I would defend hardest</h2>
+<p>Rules first, model second. The obvious design is to dump the whole cluster into a prompt and ask what is wrong. It doesn’t scale: the context runs out, the bill grows and the answers get vague.</p>
+<p>So KubeiQ collects bounded evidence, masks secrets, then runs plain deterministic detectors. A memory limit that is too low or a missing environment variable never needs a model. Only what the rules can’t explain goes to a tool-calling agent, which has read-only tools and has to answer in a fixed schema.</p>
+<p>That has a nice side effect: KubeiQ is still useful with no model at all.</p>
+
+<h2>The decision I reversed</h2>
+<p>KubeiQ began strictly read-only. That was easy to explain and easy to trust. Then came Cluster Manager, and a tool that shows you the broken deployment but can’t restart it sends you straight back to the terminal.</p>
+<p>Changes are now possible, but off by default. An admin has to turn them on, viewers never get them, every action asks first, deleting means typing the name, and every attempt is logged. The promise went from “read-only” to “read-only by default”. Secret values are still never read.</p>
+
+<h2>What broke</h2>
+<p><b>It worked on my machine.</b> To keep credentials out of git I had ignored anything named <code>kubeconfig</code>. The pattern also swallowed the source file that reads kubeconfigs. My copy ran fine and a fresh clone did not. The ignore rules are narrower now, and I check from a clean clone.</p>
+<p><b>The installer that refused to run.</b> Piped from curl, on some versions of Docker Compose, it stopped before starting anything:</p>
+<div class="term" data-ui><pre><code>the input device is not a TTY</code></pre></div>
+<p>A script piped into a shell has no terminal to offer, and one step was asking for one.</p>
+<p><b>A healthy cluster I couldn’t read.</b> The health check asked each cluster for its version. On GKE any identity may do that, so clusters showed as healthy when KubeiQ had no access to them. Healthy now means it can really list something.</p>
+
+<h2>How I know it works</h2>
+<p>The repository holds 18 deliberately broken workloads. Before a release, an end-to-end test on a kind cluster checks that each one gets the right root cause and a working fix command, with no model involved. You can play with eight of them on <a href="/projects/kubeiq/">the project page</a>.</p>
+
+<h2>What is next</h2>
+<p>A Helm chart, and an agent that runs inside the cluster and connects out, for clusters KubeiQ can’t reach from outside. If you run Kubernetes, try it on something broken and tell me where it is wrong:</p>
+<div class="term" data-ui><pre><code><span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/Ahmedwagdymohy/KubeiQ/main/deploy/install.sh | sh</code></pre></div>
+<p><a class="btn" href="https://github.com/Ahmedwagdymohy/KubeiQ">View KubeiQ on GitHub</a></p>
     </div>
   </div>
 </article>
@@ -82,10 +99,10 @@
     <div><span>Elsewhere</span><a href="https://github.com/Ahmedwagdymohy">GitHub</a><a href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a></div>
     <div><span>Pages</span><a href="/">Home</a><a href="/cv">CV</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a></div>
   </div>
-  <svg class="wordmark" viewBox="0 0 1000 124" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
+  <svg class="wordmark" viewBox="0 0 1000 146" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
   <p class="credits">© 2026 Ahmed Wagdy Mohy.</p>
 </footer>
 
-<script src="/main.js?v=3" defer></script>
+<script src="/main.js?v=5" defer></script>
 </body>
 </html>

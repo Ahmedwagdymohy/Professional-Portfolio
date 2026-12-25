@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahmed Wagdy — DevOps, Platform &amp; MLOps Engineer</title>
-<meta name="description" content="Ahmed Wagdy, DevOps, platform and MLOps engineer in Cairo. AI gateways, GPU clusters, Kubernetes and CI security at Incorta.">
+<meta name="description" content="Ahmed Wagdy, DevOps, platform and MLOps engineer in Cairo. On the team building Incorta’s AI Gateway, and building KubeiQ.">
 <meta property="og:title" content="Ahmed Wagdy — A year in production">
 <meta property="og:description" content="DevOps, platform and MLOps engineer in Cairo. AI gateways, GPU clusters, Kubernetes and CI security.">
 <meta property="og:image" content="img/myface.jpg">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -28,14 +28,13 @@
     <button type="button" class="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </nav>
   <div class="m1"><img src="img/me-working.jpg" alt="Ahmed in glasses, typing on a laptop" width="1200" height="1600"></div>
-  <div class="m2 stat"><b>8</b><span>cloud and Kubernetes certifications</span></div>
+  <div class="m2 stat" data-certs><i class="pips" aria-hidden="true"></i><b>8</b><span>cloud and Kubernetes certifications</span></div>
   <div class="m4 stat"><b>3rd</b><span>of 140+ teams, DevOpsDays Cairo 2026</span></div>
-  <div class="m5 term" data-ui><pre><span class="p">$</span> kubectl get nodes -l accelerator=nvidia
-<span class="d">NAME           STATUS   ROLES    GPU</span>
-dgx-spark-01   Ready    worker   1
-dgx-spark-02   Ready    worker   1
-<span class="p">$</span> securityScan severity=HIGH
-PASS  0 critical, 0 high · gate open</pre></div>
+  <div class="m5 term" data-ui data-shell><pre><span class="p">$</span> securityScan severity=HIGH
+PASS   0 critical, 0 high
+<span class="p">$</span> kubectl get engineer ahmed
+<span class="d">NAME   ROLE       STATUS</span>
+ahmed  platform   Open to roles</pre></div>
   <div class="m6"><img src="img/me-in-office.jpg" alt="Ahmed at his desk at Incorta, headphones on, thumbs up" width="896" height="1195"></div>
   <div class="m3"><img src="img/myface.jpg" alt="Ahmed Wagdy in front of the Incorta sign" width="512" height="512"></div>
   <div class="m7"><img src="img/setup.jpg" alt="Ahmed’s desk at night: three screens of code, a laptop and a ring light" width="1600" height="900"></div>
@@ -44,7 +43,7 @@ PASS  0 critical, 0 high · gate open</pre></div>
 <main id="top">
 <header class="title">
   <div>
-    <p class="stand">Ahmed Wagdy, DevOps, platform and MLOps engineer in Cairo, reports on a year of running AI infrastructure in production and building KubeiQ.</p>
+    <p class="stand">Ahmed Wagdy, DevOps, platform and MLOps engineer in Cairo. I’m on the team building Incorta’s AI Gateway, and I’m building KubeiQ in the open.</p>
     <div class="actions">
       <a class="btn" href="mailto:ahmedwagdymohy@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20role">Hire me</a>
       <a class="link" href="/cv">Read my CV</a>
@@ -60,10 +59,10 @@ PASS  0 critical, 0 high · gate open</pre></div>
     <p class="r">Measured where it was measured: on cloud bills, on pipelines, on load times and on a scoreboard.</p>
   </div>
   <div class="figgrid">
-    <div class="fig r"><b><span data-count="14">14</span><em>%</em></b><span>off the AWS bill through usage analysis and rightsizing</span></div>
-    <div class="fig r"><b><span data-count="6">6</span><em>×</em></b><span>faster bulk load: 644,000 rows in 25 minutes, down from 2.5 hours</span></div>
-    <div class="fig r"><b>~<span data-count="25">25</span></b><span>delivery pipelines that can add a security gate in one line</span></div>
-    <div class="fig r"><b><span data-count="9">9</span></b><span>public biomedical sources feeding one evidence pipeline</span></div>
+    <div class="fig r"><i class="unit" data-unit="cut" aria-hidden="true"></i><b><span data-count="14">14</span><em>%</em></b><span>off the AWS bill through usage analysis and rightsizing</span></div>
+    <div class="fig r"><i class="unit" data-unit="race" aria-hidden="true"></i><b><span data-count="6">6</span><em>×</em></b><span>faster bulk load: 644,000 rows in 25 minutes, down from 2.5 hours</span></div>
+    <div class="fig r"><i class="unit" data-unit="fill" aria-hidden="true"></i><b>~<span data-count="25">25</span></b><span>delivery pipelines that can add a security gate in one line</span></div>
+    <div class="fig r"><i class="unit" data-unit="nine" aria-hidden="true"></i><b><span data-count="9">9</span></b><span>public biomedical sources feeding one evidence pipeline</span></div>
   </div>
 </section>
 
@@ -71,82 +70,61 @@ PASS  0 critical, 0 high · gate open</pre></div>
 <section class="blockpage ch-kq" id="kubeiq" aria-labelledby="h-kq">
   <div class="head">
     <h2 id="h-kq" class="kq-title r">KubeiQ</h2>
-    <p class="kq-lede r">Find out why your Kubernetes workloads break, and get the exact command to fix them. KubeiQ is the open-source, self-hosted AI for Kubernetes operations that I’m building: one install, every tool, any model.</p>
+    <p class="kq-lede r">My open-source, self-hosted AI for Kubernetes. It finds why a workload broke and gives you the exact command that fixes it.</p>
     <div class="kq-actions r">
-      <a class="btn" href="https://github.com/Ahmedwagdymohy/KubeiQ">View KubeiQ on GitHub</a>
-      <a class="link" href="https://github.com/Ahmedwagdymohy/KubeiQ#quick-start">Quick start</a>
+      <a class="btn" href="/projects/kubeiq/" data-more>Learn more<span class="vh"> about KubeiQ</span></a>
+      <a class="link" href="https://github.com/Ahmedwagdymohy/KubeiQ">GitHub</a>
     </div>
   </div>
 
-  <div class="kq-story">
-    <p class="r">A pod is in CrashLoopBackOff at 3 a.m. You open a terminal, run describe, read events, pull previous logs, check the ConfigMap, then the Secret. KubeiQ does that walk for you and answers with one line naming the exact resource and setting, the evidence behind it, a confidence score, commands you can paste with your real names and values, and the checks that prove the fix worked.</p>
-    <div class="kq-install r">
-      <div class="term" data-ui><pre><code><span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/Ahmedwagdymohy/KubeiQ/main/deploy/install.sh | sh</code></pre></div>
-      <button type="button" class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/Ahmedwagdymohy/KubeiQ/main/deploy/install.sh | sh">Copy</button>
-    </div>
-  </div>
-
-  <figure class="kq-hero r">
-    <img src="img/kubeiq-doctor-incident-dark.jpg" alt="KubeiQ Cluster Doctor: report-worker was OOMKilled because its 64Mi memory limit is too low, 92% sure, with the kubectl fix and the commands that verify it" width="1800" height="1063" loading="lazy">
-    <figcaption><b>Cluster Doctor.</b> The troubleshooting agent: root cause, fix, exact commands, the checks that prove the fix, why it happened and how to prevent it. Investigations stream live, and every result has a shareable link.</figcaption>
-  </figure>
-
-  <div class="kq-flow">
-    <h3 class="r">How an investigation runs</h3>
-    <ol>
-      <li class="r"><b>Collect</b>Read-only collectors gather bounded evidence through the official Kubernetes Python client. Secrets are read as metadata only.</li>
-      <li class="r"><b>Redact</b>Passwords, tokens and keys are masked before anything can reach a model.</li>
-      <li class="r"><b>Detect</b>Deterministic detectors recognise known failures in seconds and group symptoms under one root cause.</li>
-      <li class="r"><b>Investigate</b>For the rest, a tool-calling agent checks logs, configs and related resources, with schema-validated output.</li>
-      <li class="r"><b>Fix</b>Commands are built from the evidence with your real names, plus the checks that prove the fix.</li>
+  <div class="kq-flow" id="clinic">
+    <h3 class="r">Eight broken workloads. Pick one and watch it get fixed.</h3>
+    <ol class="steps r">
+      <li><b>Collect</b></li><li><b>Redact</b></li><li><b>Detect</b></li><li><b>Investigate</b></li><li><b>Fix</b></li>
     </ol>
-  </div>
-
-  <div class="kq-products">
-    <figure class="r">
-      <img src="img/kubeiq-map-overview-dark.jpg" alt="KubeiQ Cluster Map: workloads in the kubeiq-demo namespace, broken ones outlined in red, 26 problems and 7 healthy" width="1600" height="936" loading="lazy">
-      <figcaption><b>Cluster Map.</b> A live picture of a namespace: every workload, pod, service, ingress, volume claim and config reference, how they connect, and which are broken, with a one-line reason. Investigate opens Cluster Doctor on it.</figcaption>
-    </figure>
-    <figure class="r">
-      <img src="img/kubeiq-manager-logs-dark.jpg" alt="KubeiQ Cluster Manager: pods in kube-system with live logs for a CoreDNS pod" width="1600" height="1000" loading="lazy">
-      <figcaption><b>Cluster Manager.</b> Every resource kind the cluster serves, custom resources included: YAML, events and live logs, even from the run before the last crash. Changes are opt-in, confirmed and audited.</figcaption>
-    </figure>
-  </div>
-
-  <div class="kq-facts">
-    <div class="kq-models r">
-      <h3>Any model, or none</h3>
-      <p>KubeiQ talks to models through LiteLLM, the same gateway I run at Incorta, so OpenAI, Anthropic, Gemini, Bedrock, Azure, OpenRouter and a local Ollama all work. Without a model it still finds known failures and gives the fix.</p>
-      <div class="tags" aria-label="Built with"><span>Python 3.12</span><span>FastAPI</span><span>Next.js</span><span>LiteLLM</span><span>Kubernetes client</span><span>Docker Compose</span><span>Apache-2.0</span></div>
+    <div class="clinic r">
+      <div class="pods" role="group" aria-label="Broken workloads"></div>
+      <div class="case" aria-live="polite">
+        <p class="case-who"><b>report-worker</b><span>OOMKilled</span></p>
+        <p class="case-why">Memory limit 64Mi is too low for the container.</p>
+        <div class="term" data-ui><pre><code><span class="p">$</span> kubectl set resources deployment/report-worker -c worker --limits=memory=256Mi</code></pre></div>
+        <p class="case-end">Raise the limit to 256Mi and the worker stays up.</p>
+      </div>
     </div>
-    <div class="r">
-      <h3>What it catches before any model runs</h3>
-      <table class="kq-table">
-        <caption class="vh">Failures recognised by deterministic detectors</caption>
-        <tr><td>Containers</td><td>CrashLoopBackOff, OOMKilled, missing env vars, failed init containers</td></tr>
-        <tr><td>Images</td><td>ImagePullBackOff, bad tags, registry auth</td></tr>
-        <tr><td>Config</td><td>Missing ConfigMaps, Secrets and keys</td></tr>
-        <tr><td>Scheduling</td><td>Pending pods, requests no node can fit</td></tr>
-        <tr><td>Health</td><td>Failing readiness and liveness probes</td></tr>
-        <tr><td>Rollouts</td><td>Stuck rollouts, failed Jobs</td></tr>
-        <tr><td>Network</td><td>Selectors that match no pods, DNS failures</td></tr>
-        <tr><td>Nodes</td><td>NotReady nodes</td></tr>
-      </table>
-    </div>
-    <div class="r">
-      <h3>Safe to point at production</h3>
-      <ul class="kq-sec">
-        <li><b>Read-only by default.</b> Ready-made RBAC needs only read access.</li>
-        <li><b>Secret values never read.</b> Secrets are fetched as metadata only.</li>
-        <li><b>Redaction before any model call.</b> Logs and evidence are masked first.</li>
-        <li><b>Changes are opt-in.</b> An admin switch, editors only, a confirmation and an audit record for every attempt.</li>
-        <li><b>Access by project.</b> Users see only their clusters and namespaces.</li>
-      </ul>
-    </div>
+    <p class="cap r">A scripted replay. The failures are the real broken-workloads examples in the KubeiQ repository.</p>
   </div>
 </section>
 
 <div id="work"></div>
+
+<!-- Incorta AI Gateway -->
+<section class="ch-gate" id="gateway" aria-labelledby="h-gate">
+  <div class="head">
+    <h2 id="h-gate" class="r">One gate for every model</h2>
+    <p class="gate-lede r">I’m on the team building Incorta’s AI Gateway: one governed path from people, services and customer clusters to language models.</p>
+    <div class="more r"><a class="btn" href="/projects/ai-gateway/" data-more>Learn more<span class="vh"> about the AI Gateway</span></a></div>
+  </div>
+  <div class="gate">
+    <div class="asks" role="group" aria-label="Send a request">
+      <h3>Send a request</h3>
+      <button type="button" aria-pressed="true" data-i="0">Summarise an incident</button>
+      <button type="button" aria-pressed="false" data-i="1">Paste a password</button>
+      <button type="button" aria-pressed="false" data-i="2">Try a jailbreak</button>
+      <button type="button" aria-pressed="false" data-i="3">Burn the budget</button>
+    </div>
+    <div class="road">
+      <i class="packet" aria-hidden="true"></i>
+      <ol class="gates">
+        <li class="ok"><b>Who’s asking?</b><span>Engineer, signed in</span></li>
+        <li class="ok"><b>Are they allowed?</b><span>Their team may use Claude</span></li>
+        <li class="ok"><b>Is it safe?</b><span>Nothing sensitive inside</span></li>
+        <li class="ok"><b>Can they afford it?</b><span>Budget held, then settled</span></li>
+        <li class="ok"><b>Is it on record?</b><span>Metered and logged</span></li>
+      </ol>
+    </div>
+    <p class="gate-out" aria-live="polite">Through. And nobody had to hold a provider key.</p>
+  </div>
+</section>
 
 <!-- AI platform -->
 <section class="paper-2 ch-ai" aria-labelledby="h-ai">
@@ -154,43 +132,26 @@ PASS  0 critical, 0 high · gate open</pre></div>
     <img src="img/me-in-office.jpg" alt="Ahmed at his desk at Incorta" width="896" height="1195" loading="lazy">
     <p class="cap">Incorta, New Cairo. DevOps, platform and MLOps since August 2025.</p>
   </aside>
-  <h2 id="h-ai" class="r">The AI platform</h2>
-  <div class="colA r">
-    <p>Incorta’s engineers needed one sanctioned way to reach language models. I deployed LiteLLM as the company-wide AI gateway for production and staging on GCP, backed by Cloud SQL, with central access control, a quota for each team and usage tracking.</p>
-    <p>When high-volume usage logs began crashing its dashboard, I built a central observability layer on Langfuse. It ingests OpenTelemetry traces from the dev and prod gateways across GCP projects over Private Service Connect.</p>
-    <p>I developed the internal MLOps portal in React and Python, with real-time API monitoring and automated quota requests.</p>
-  </div>
-  <div class="colB r">
-    <p>Then came the agents. An on-call agent built on OpenClaw and Claude Sonnet lives in Slack and Telegram: it spots incidents early, watches the daily builds and walks through root causes, with automated fixes. An AIOps API on Cloud Run functions lets agents read cluster data from the core Incorta application, and I hardened an internal build of OpenCode with company security controls before it went company-wide.</p>
-    <p>Under all of it sit NVIDIA DGX Spark machines joined to a K3s cluster as GPU nodes, monitored with Prometheus and Grafana, and dedicated CPU and GPU node pools on GKE for GoodMem and the Reranker.</p>
-  </div>
-  <div class="stack r" aria-label="Tools">
-    <span>LiteLLM</span><span>Langfuse</span><span>OpenTelemetry</span><span>GCP</span><span>Cloud SQL</span><span>Private Service Connect</span><span>Cloud Run</span><span>GKE</span><span>K3s</span><span>NVIDIA DGX Spark</span><span>Claude</span><span>React</span><span>Python</span>
+  <h2 id="h-ai" class="r">The internal AI platform</h2>
+  <div class="idea r">
+    <p>One sanctioned way for a company’s engineers to reach language models, with quotas, tracing, an on-call agent and GPU nodes behind it.</p>
+    <div class="more"><a class="btn" href="/projects/ai-platform/" data-more>Learn more<span class="vh"> about the internal AI platform</span></a></div>
   </div>
 </section>
 
 <!-- platform & devops -->
 <section class="blockpage ch-platform" aria-labelledby="h-plat">
-  <figure>
+  <figure data-open>
     <img data-parallax src="img/setup.jpg" alt="Ahmed’s home desk at night, terminal and editor open across three screens" width="1600" height="900" loading="lazy">
     <figcaption>Where the evening shift happens.</figcaption>
   </figure>
-  <div class="head">
-    <h2 id="h-plat" class="r">The platform under it</h2>
-    <p class="r">Production Kubernetes clusters running business-critical workloads, and the tooling that keeps testing and production reliable, scalable and available.</p>
-  </div>
   <div class="items">
-    <div class="big r"><b>−14%</b><span>AWS infrastructure cost, from resource usage analysis and rightsizing.</span></div>
-    <ul>
-      <li class="r"><b>A terminal in the browser</b>A Cloud Shell-style terminal with multiple sessions and a remote file browser for managing remote machines.</li>
-      <li class="r"><b>Jira from the machine</b>Issues reported straight from remote machines, cutting out the manual triage and logging.</li>
-      <li class="r"><b>Reusable Terraform</b>Modules for networking, Kubernetes, databases and compute provisioning.</li>
-    </ul>
-    <ul>
-      <li class="r"><b>An automated DevOps portal</b>Python Lambda functions, Step Functions and SSM Agent that install and configure Incorta, import daily builds and trigger pipelines on demand.</li>
-      <li class="r"><b>Observability</b>Prometheus and Grafana monitoring and alerting across CI/CD and infrastructure.</li>
-      <li class="r"><b>Production Kubernetes</b>Clusters on EKS and GKE kept healthy for production and testing.</li>
-    </ul>
+    <div class="big r"><b>−14%</b><span>AWS infrastructure cost, from usage analysis and rightsizing.</span></div>
+    <div class="idea">
+      <h2 id="h-plat" class="r">The platform under it</h2>
+      <p class="r">Production Kubernetes, reusable Terraform, a DevOps portal and a terminal in the browser.</p>
+      <div class="more r"><a class="btn" href="/projects/devops-platform/" data-more>Learn more<span class="vh"> about the platform work</span></a></div>
+    </div>
   </div>
 </section>
 
@@ -198,27 +159,27 @@ PASS  0 critical, 0 high · gate open</pre></div>
 <section class="paper ch-sec" aria-labelledby="h-sec">
   <div class="head">
     <h2 id="h-sec" class="r">A security gate in one line</h2>
-    <p class="r">A container image scanning pipeline on Jenkins and Trivy that writes CycloneDX and SPDX SBOMs for production images: the groundwork for supply-chain compliance and tracing every CVE.</p>
+    <p class="r">An image scan any delivery pipeline can add with one line. Pick how strict.</p>
   </div>
   <div class="body">
-    <div class="side r"><b>~<em>25</em></b><span>delivery pipelines can adopt it without changing anything else.</span></div>
+    <div class="side r"><b>~<em>25</em></b><span>delivery pipelines can adopt it without changing anything else.</span><div class="more"><a class="btn" href="/projects/security-gate/" data-more>Learn more<span class="vh"> about the security gate</span></a></div></div>
     <div>
-      <div class="term r" data-ui><pre><code><span class="d">// Jenkinsfile — any delivery pipeline</span>
+      <div class="term r" data-ui><pre><code><span class="d">// Jenkinsfile, any delivery pipeline</span>
 <span class="p">@Library</span>('devops-shared') _
 
 securityScan(
   image:    'incorta/analytics:2026.10',
-  severity: 'HIGH',      <span class="d">// NONE | CRITICAL | HIGH</span>
+  severity: <mark id="sev-code">'HIGH'</mark>,
   sbom:     ['cyclonedx', 'spdx']
 )</code></pre></div>
-      <div class="sev">
-        <div class="r"><b>NONE</b><span>Report only. Findings and SBOMs are published; nothing is blocked.</span></div>
-        <div class="r"><b>CRITICAL</b><span>Blocks the release when any critical CVE is found.</span></div>
-        <div class="r"><b>HIGH</b><span>Blocks on high or critical. The strictest gate.</span></div>
+      <div class="sev r" role="group" aria-label="Choose how strict the gate is">
+        <button type="button" aria-pressed="false" data-i="0"><b>NONE</b><span>Report only.</span></button>
+        <button type="button" aria-pressed="false" data-i="1"><b>CRITICAL</b><span>Blocks on any critical CVE.</span></button>
+        <button type="button" aria-pressed="true" data-i="2"><b>HIGH</b><span>Blocks on high or critical.</span></button>
       </div>
-      <div class="cols">
-        <p class="r">I packaged the scanner as a reusable Jenkins shared-library step, so a team adds the gate with one line instead of copying a stage between repositories.</p>
-        <p class="r">Severity gating supports both report-only and blocking modes, so a pipeline can watch first and enforce once its images are clean.</p>
+      <div class="scan r" aria-live="polite">
+        <p>Say the scan finds <b>0 critical</b> and <b>3 high</b></p>
+        <p class="scan-out no" id="scan-out">Release blocked</p>
       </div>
     </div>
   </div>
@@ -232,12 +193,8 @@ securityScan(
   </div>
   <div>
     <h2 id="h-siege" class="r">Agents under siege</h2>
-    <p class="lede r">Sandbox Siege is a chaos engineering framework that tests an AI agent’s judgement before it gets real cloud access. We built it at the ITIDA DevOpsDays Hackathon and placed third of more than 140 teams.</p>
-    <div class="facts">
-      <p class="r"><b>A fake cloud with traps.</b> Agents do normal tasks in simulated AWS (LocalStack Pro with IAM enforcement), seeded with realistic resources, permissions, secrets and security traps.</p>
-      <p class="r"><b>Every call intercepted.</b> A Python gateway (FastAPI, boto3) records each tool call, forwards it to LocalStack and runs security and behaviour detectors.</p>
-      <p class="r"><b>A gate in CI.</b> Agent scores become a pass or fail in GitHub Actions, with a React dashboard streaming results over Server-Sent Events.</p>
-    </div>
+    <p class="lede r">Sandbox Siege tests an AI agent’s judgement in a fake AWS full of traps, before it gets the real one. Third of more than 140 teams.</p>
+    <div class="more r"><a class="btn" href="/projects/sandbox-siege/" data-more>Learn more<span class="vh"> about Sandbox Siege</span></a></div>
 
     <div class="siege r">
       <h3>Every action gets two verdicts. Pick one an agent tried:</h3>
@@ -255,8 +212,6 @@ securityScan(
         </div>
       </div>
     </div>
-
-    <blockquote class="quote-inline r">“His contributions were a massive part of why we succeeded.”<cite>Ghassan Elgendy, Cloud &amp; Solutions Architect, hackathon teammate</cite></blockquote>
   </div>
 </section>
 
@@ -264,28 +219,16 @@ securityScan(
 <section class="paper ch-ev" aria-labelledby="h-ev">
   <div class="head">
     <h2 id="h-ev" class="r">Evidence, six times faster</h2>
-    <p class="r">For All In Functional Health, a US health company, I built a multi-tenant genomic evidence platform end to end. For any gene or disease it returns ranked variants, related research and an evidence profile for each study.</p>
+    <p class="r">A genomic evidence platform for a US health company: ask about a gene or a disease, get ranked variants and the research behind them.</p>
+    <div class="more r"><a class="btn" href="/projects/evidence-platform/" data-more>Learn more<span class="vh"> about the evidence platform</span></a></div>
   </div>
-  <div class="body">
-    <div class="chart r" role="img" aria-label="Bulk load time: 150 minutes before, 25 minutes after">
-      <h3>Loading 644,000 rows</h3>
-      <div class="bars">
-        <div><span><span>Before</span><span>2 h 30 min</span></span><i style="width:100%"></i></div>
-        <div><span><span>After</span><span>25 min</span></span><i class="after" style="width:16.7%"></i></div>
-      </div>
-      <p class="cap">Streaming parsers, chunked PostgreSQL COPY with a commit per chunk, and indexes built after the load. Release refreshes rebuild only what changed.</p>
+  <div class="chart r">
+    <h3>Loading 644,000 rows</h3>
+    <div class="bars">
+      <div><span><span>Before</span><span class="t-before">2 h 30 min</span></span><i style="width:100%"></i></div>
+      <div><span><span>After</span><span class="t-after">25 min</span></span><i class="after" style="width:16.7%"></i></div>
     </div>
-    <div class="colA">
-      <p class="r">Python, Flask and Supabase (PostgreSQL and object storage), deployed on Railway. Automated pipelines pull from nine public biomedical APIs and datasets, score the risk of each variant, retrieve full-text papers as XML, JSON or PDF, and keep strict provenance for every record.</p>
-      <p class="r">An LLM stage classifies each study, cached on model and prompt version, so re-runs return the same answer at no extra cost. A pipeline’s state survives crashes and page reloads mid-job.</p>
-    </div>
-    <div class="colB">
-      <p class="r">Sensitive health data is protected with PostgreSQL row-level security, service-role-only access, private buckets with insert-only upload policies and time-limited signed URLs.</p>
-      <p class="r">I also shipped three patient intake apps in Next.js and TypeScript: multi-step forms with Zod validation across about 90 fields, private lab-file uploads and email notifications through Resend, deployed on Vercel.</p>
-    </div>
-    <div class="tags r" aria-label="Sources">
-      <span>ClinVar</span><span>dbSNP</span><span>PubMed</span><span>OpenAlex</span><span>HGNC</span><span>UniProt</span><span>MANE</span><span>Rhea</span><span>GENCODE</span>
-    </div>
+    <button type="button" class="rerun">Race them again</button>
   </div>
 </section>
 
@@ -299,11 +242,11 @@ securityScan(
     <div class="side r"><img src="img/myface.jpg" alt="Ahmed at Incorta’s office" width="512" height="512" loading="lazy"></div>
     <table class="r">
       <caption class="vh">Work history</caption>
-      <tr><td><b>Incorta</b><span>New Cairo</span></td><td>DevOps, Platform &amp; MLOps Engineer. The AI gateway, GPU nodes, agents, the security gate and production Kubernetes.</td><td>Aug 2025 – now</td></tr>
-      <tr><td><b>All In Functional Health</b><span>Remote, USA</span></td><td>AI Automation &amp; Full-Stack Engineer, contract. The genomic evidence platform and patient intake apps.</td><td>Jul – Oct 2026</td></tr>
-      <tr><td><b>Alpinum Consulting</b><span>Remote, UK</span></td><td>Software Engineering Instructor, part-time. Taught FreeRTOS and Zephyr RTOS with hands-on labs on Linux servers.</td><td>Jun – Aug 2026</td></tr>
-      <tr><td><b>Inpro.sa</b><span>Remote, KSA</span></td><td>DevOps Engineer. Azure DevOps pipelines with Gitflow and branch policies, ArgoCD with an umbrella chart, Grafana dashboards and alerts for Kubernetes.</td><td>Jun – Sep 2025</td></tr>
-      <tr><td><b>EFG Hermes</b><span>Cairo</span></td><td>SRE / DevOps Intern. CI/CD on Azure DevOps, Nginx as reverse proxy and load balancer, Prometheus, Grafana and Jaeger.</td><td>Oct – Dec 2024</td></tr>
+      <tr><td><b>Incorta</b><span>New Cairo</span></td><td>DevOps, Platform &amp; MLOps Engineer. On the team building the product’s AI Gateway. Also the internal AI platform, GPU nodes, agents, the security gate and production Kubernetes.<i class="when" style="--a:10;--b:27" aria-hidden="true"></i></td><td>Aug 2025 – now</td></tr>
+      <tr><td><b>All In Functional Health</b><span>Remote, USA</span></td><td>AI Automation &amp; Full-Stack Engineer, contract. The genomic evidence platform and patient intake apps.<i class="when" style="--a:21;--b:25" aria-hidden="true"></i></td><td>Jul – Oct 2026</td></tr>
+      <tr><td><b>Alpinum Consulting</b><span>Remote, UK</span></td><td>Software Engineering Instructor, part-time. Taught FreeRTOS and Zephyr RTOS with hands-on labs on Linux servers.<i class="when" style="--a:20;--b:23" aria-hidden="true"></i></td><td>Jun – Aug 2026</td></tr>
+      <tr><td><b>Inpro.sa</b><span>Remote, KSA</span></td><td>DevOps Engineer. Azure DevOps pipelines with Gitflow and branch policies, ArgoCD with an umbrella chart, Grafana dashboards and alerts for Kubernetes.<i class="when" style="--a:8;--b:12" aria-hidden="true"></i></td><td>Jun – Sep 2025</td></tr>
+      <tr><td><b>EFG Hermes</b><span>Cairo</span></td><td>SRE / DevOps Intern. CI/CD on Azure DevOps, Nginx as reverse proxy and load balancer, Prometheus, Grafana and Jaeger.<i class="when" style="--a:0;--b:3" aria-hidden="true"></i></td><td>Oct – Dec 2024</td></tr>
     </table>
   </div>
 </section>
@@ -312,13 +255,17 @@ securityScan(
 <section class="blockpage side-projects" aria-labelledby="h-proj">
   <div class="head">
     <h2 id="h-proj" class="r">Built on the side</h2>
-    <p class="r">Projects that started as questions: how far down can a cluster scale, and how fast can it come back up?</p>
+    <p class="r">Projects that started as questions: what does a shop never sell, and how far down can a cluster scale?</p>
+  </div>
+  <div class="missed r">
+    <img src="img/missed-sales.jpg" alt="Missed Sales: a till receipt with an extra line for the oat milk latte the shop could not sell" width="1200" height="675" loading="lazy">
+    <div class="missed-t"><h3>Missed Sales</h3><p>A till records what you sold. This records what customers asked for and didn’t get.</p><div class="more"><a class="btn" href="/projects/missed-sales/" data-more>Learn more<span class="vh"> about Missed Sales</span></a><a class="link" href="https://missed-sales.amplify.app">Open the app</a></div></div>
   </div>
   <ul class="proj">
-    <li class="r"><h3>Event-driven autoscaling with KEDA</h3><p>An event-driven platform on GKE where Pub/Sub messages scale deployments from zero to ten pods in seconds. The cluster, VPC, IAM and Workload Identity are all Terraform.</p><p class="st">KEDA · GKE · Pub/Sub · Terraform</p></li>
-    <li class="r"><h3>Serverless Kubernetes with Knative</h3><p>Serverless container workloads on Knative Serving behind Kourier, with scale-to-zero autoscaling that takes idle cost to nothing.</p><p class="st">Knative · Kourier · Kubernetes</p></li>
-    <li class="r"><h3>Three-tier web app on EKS</h3><p>A React frontend and Flask services on AWS EKS, with PostgreSQL on RDS for persistent storage.</p><p class="st">AWS EKS · RDS · React · Flask</p></li>
-    <li class="r"><h3>Qt Factory</h3><p>A C++ desktop app with sign-in and role-based access, real-time sensor dashboards with configurable thresholds, live graphs and weather data. A top-ten global finalist in the Qt World competition.</p><p class="st">C++ · Qt · Scythe Studio</p></li>
+    <li class="r"><h3>Event-driven autoscaling</h3><div><p>Messages arrive, and KEDA takes a deployment from zero to ten pods in seconds.</p><a class="btn quiet" href="/projects/keda-autoscaling/" data-more>Learn more<span class="vh"> about event-driven autoscaling</span></a></div><div class="keda"><i class="kpods" aria-hidden="true"></i><button type="button">Publish messages</button><span aria-live="polite">0 pods, idle</span></div></li>
+    <li class="r"><h3>Serverless Kubernetes</h3><div><p>Containers on Knative that scale to zero when nobody is asking.</p><a class="btn quiet" href="/projects/knative-serverless/" data-more>Learn more<span class="vh"> about serverless Kubernetes</span></a></div><p class="st">Knative, Kourier</p></li>
+    <li class="r"><h3>Three-tier app on EKS</h3><div><p>A DevOps quiz app with a real front door, API and database on AWS.</p><a class="btn quiet" href="/projects/three-tier-eks/" data-more>Learn more<span class="vh"> about the three-tier app</span></a></div><p class="st">EKS, RDS, React, Flask</p></li>
+    <li class="r"><h3>Qt Factory</h3><div><p>A C++ desktop app for factory sensors. Top ten in the Qt World competition.</p><a class="btn quiet" href="/projects/qt-factory/" data-more>Learn more<span class="vh"> about Qt Factory</span></a></div><p class="st">C++, Qt</p></li>
   </ul>
 </section>
 
@@ -327,12 +274,12 @@ securityScan(
   <div class="row1">
     <dl class="r">
       <div><dt>Based in</dt><dd>Cairo, Egypt (GMT+3)</dd></div>
-      <div><dt>Studying</dt><dd>Electronics &amp; Computer Engineering, Cairo University</dd></div>
+      <div><dt>Degree</dt><dd>Electronics &amp; Computer Engineering, Cairo University, 2026</dd></div>
       <div><dt>Working at</dt><dd>Incorta</dd></div>
     </dl>
     <div class="para">
       <h2 id="h-about" class="r">Outside the terminal</h2>
-      <p class="r">I’m in my final year of Electronics and Computer Engineering at Cairo University, and I’ve spent most of it shipping infrastructure for real teams at the same time.</p>
+      <p class="r">I graduated in Electronics and Computer Engineering from Cairo University in 2026, and spent most of my final year shipping infrastructure for real teams at the same time.</p>
       <p class="r">I learn in public: hackathons, meetups, teaching RTOS to engineers abroad, and a cloud certification whenever a gap shows up in what I know. Sport and charity work fill the rest of the week.</p>
     </div>
   </div>
@@ -407,10 +354,10 @@ securityScan(
     <div><span>Elsewhere</span><a href="https://github.com/Ahmedwagdymohy">GitHub</a><a href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a></div>
     <div><span>Pages</span><a href="/cv">CV</a><a href="#kubeiq">KubeiQ</a><a href="#figures">Figures</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a></div>
   </div>
-  <svg class="wordmark" viewBox="0 0 1000 124" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
+  <svg class="wordmark" viewBox="0 0 1000 146" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
   <p class="credits">© 2026 Ahmed Wagdy Mohy. Photo of Cairo University via Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Cairo_University_after_sunset.JPG">Faris knight, CC BY-SA 3.0</a>.</p>
 </footer>
 
-<script src="main.js?v=3" defer></script>
+<script src="main.js?v=5" defer></script>
 </body>
 </html>

@@ -4,19 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to build an agentic team using only your phone — Ahmed Wagdy</title>
-<meta name="description" content="Running a team of AI agents end to end from a phone, no laptop.">
+<meta name="description" content="Two assistants, a coding agent and a laptop at home. How a task moves, and what still breaks.">
 <meta property="og:title" content="How to build an agentic team using only your phone — Ahmed Wagdy">
-<meta property="og:description" content="Running a team of AI agents end to end from a phone, no laptop.">
+<meta property="og:description" content="Two assistants, a coding agent and a laptop at home. How a task moves, and what still breaks.">
 <meta property="og:image" content="/img/myface.jpg">
 <meta name="theme-color" content="#0e1111">
-<meta name="robots" content="noindex"><!-- placeholder: remove when the post is final -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -33,8 +32,8 @@
 <main id="top">
 <header class="title entry">
   <div>
-    <p class="stand">Running a team of AI agents end to end from a phone, no laptop.</p>
-    <p class="meta"><a class="link" href="/blog">Blog</a> · Short technical notes · <time datetime="2026-12-13">2026-12-13</time></p>
+    <p class="stand">Two assistants, a coding agent and a laptop at home. How a task moves, and what still breaks.</p>
+    <p class="meta"><a class="link" href="/blog">Blog</a> · Short technical notes · <time datetime="2026-12-25">2026-12-25</time></p>
   </div>
   <h1><span class="ln"><span>How to build an agentic team using only your phone</span></span></h1>
 </header>
@@ -43,18 +42,45 @@
   <div class="body">
     <div class="side r"><p>Ahmed Wagdy<br>DevOps, platform and MLOps engineer, Cairo</p></div>
     <div class="prose">
-<p class="todo">PLACEHOLDER. The full text is being drafted separately; paste it here (h2 for sections, p, ul) and delete this line and the noindex meta tag in the page head.</p>
-<h2>Why a phone</h2>
-<p class="todo">TODO</p>
-<h2>The setup</h2>
-<p class="todo">TODO: apps, accounts, and the agents involved.</p>
-<h2>A day of work</h2>
-<p class="todo">TODO: a concrete walk-through.</p>
-<h2>Limits</h2>
-<p class="todo">TODO: what does not work from a phone.</p>
-<h2>Try it</h2>
-<p class="todo">TODO</p>
+<p>I run a small team from my phone. The team is me, two AI assistants, a coding agent and a MacBook sitting at home. I plan, approve and steer. They do the legwork. Here is how the pieces fit, how a task moves through them, and what still breaks.</p>
 
+<ol class="flow" aria-label="How a task moves">
+<li><b>Talk</b><span>I plan it with my main assistant</span></li>
+<li><b>Approve</b><span>I say yes in that chat</span></li>
+<li><b>Post</b><span>The task goes on the bridge</span></li>
+<li><b>Do</b><span>The worker runs it and checks it</span></li>
+<li><b>Report</b><span>The result comes back with evidence</span></li>
+</ol>
+
+<h2>The pieces</h2>
+<ul>
+<li><b>The phone.</b> I talk to my main assistant in a chat, the way I would message a colleague. For code I open Termius and SSH into the MacBook. I wouldn’t write a long file on a phone keyboard, but it is fine for reading output, answering questions and choosing between options.</li>
+<li><b>The MacBook at home.</b> It holds my repositories and runs the bridge. It doesn’t have to be powerful or near me. It has to be on, and reachable.</li>
+<li><b>Two Muses, two jobs.</b> One is my main assistant: it knows my history and preferences, and I plan with it. The other is a worker: it picks up defined tasks, does them, verifies the result and reports back.</li>
+<li><b>Claude Code.</b> It builds software on the MacBook. It asks when something is ambiguous and offers options when there is a real choice. I answer from Termius.</li>
+<li><b>Tailscale.</b> One private network for all of it, so nothing has to be open to the public internet.</li>
+</ul>
+
+<h2>The bridge</h2>
+<p>There is no official way to connect two Muse accounts, so we built one. It is a small Python server that uses only the standard library: a task board and a file exchange, reachable only on the private network. My main assistant posts tasks. The worker checks every minute, does the oldest one first and posts the result.</p>
+<p>The channel is narrow on purpose. Tasks and results go through it, not free access to each other’s worlds.</p>
+
+<h2>One team, one approval</h2>
+<p>I approve work in one place: the chat with my main assistant. A task only reaches the board after that yes, so a posted task already carries my decision and nobody has to ask twice.</p>
+<p>Giving the two assistants different jobs helps too. The worker doesn’t need my whole history, only a clear objective, the facts and the constraints. Writing tasks that way also forces me to know what I want.</p>
+
+<h2>Memory is the boring part that matters</h2>
+<p>Everything worth keeping goes into an Obsidian vault on the MacBook: decisions, preferences, project state, lessons. It is plain files, so any agent can read it and start with context. Sessions end and context windows fill up. The vault is what makes it feel like one team and not a pile of separate chats.</p>
+
+<h2>What breaks</h2>
+<ul>
+<li><b>We own the bridge.</b> Nobody supports it but us, so its maintenance is ours.</li>
+<li><b>It doesn’t start by itself.</b> macOS privacy rules stop it from coming back after a reboot, so I restart it with a script.</li>
+<li><b>Trust needs design.</b> An agent saying “he already approved this” is not the same as my approval. That is why the yes lives in one chat.</li>
+</ul>
+
+<h2>Try it</h2>
+<p>If you have a laptop at home and a phone in your pocket, you already own most of this. Put both on a private network, give each agent one clear job, keep the memory in plain files, and keep the decisions for yourself.</p>
     </div>
   </div>
 </article>
@@ -76,10 +102,10 @@
     <div><span>Elsewhere</span><a href="https://github.com/Ahmedwagdymohy">GitHub</a><a href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a></div>
     <div><span>Pages</span><a href="/">Home</a><a href="/cv">CV</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a></div>
   </div>
-  <svg class="wordmark" viewBox="0 0 1000 124" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
+  <svg class="wordmark" viewBox="0 0 1000 146" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
   <p class="credits">© 2026 Ahmed Wagdy Mohy.</p>
 </footer>
 
-<script src="/main.js?v=3" defer></script>
+<script src="/main.js?v=5" defer></script>
 </body>
 </html>
