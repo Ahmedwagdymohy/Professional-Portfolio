@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KubeiQ — Ahmed Wagdy</title>
+<title>KubeiQ: Open-Source AI for Kubernetes Troubleshooting — Ahmed Wagdy</title>
 <meta name="description" content="Find out why your Kubernetes workloads break, and get the exact command to fix them.">
-<meta property="og:title" content="KubeiQ — Ahmed Wagdy">
+<meta property="og:title" content="KubeiQ: Open-Source AI for Kubernetes Troubleshooting — Ahmed Wagdy">
 <meta property="og:description" content="Find out why your Kubernetes workloads break, and get the exact command to fix them.">
 <meta property="og:image" content="https://wagdy.tech/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,10 +17,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=6">
+<link rel="preload" href="/fonts/Switzer-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Switzer-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -86,6 +85,7 @@ Environment variable DATABASE_URL is missing
 <p>You need Docker, git and a kubeconfig.</p>
 <div class="term" data-ui><pre><code><span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/Ahmedwagdymohy/KubeiQ/main/deploy/install.sh | sh</code></pre></div>
 <p><a class="btn" href="https://github.com/Ahmedwagdymohy/KubeiQ">View KubeiQ on GitHub</a></p>
+<p><a href="https://kubeiq.wagdy.tech/">Visit the KubeiQ website</a></p>
     </div>
   </div>
 </article>
@@ -93,16 +93,16 @@ Environment variable DATABASE_URL is missing
 <section class="blockpage ch-kq kq-more" aria-label="The products">
 <h2 class="vh">The three products</h2>
   <figure class="kq-hero r">
-    <img src="/img/kubeiq-doctor-incident-dark.jpg" alt="KubeiQ Cluster Doctor: report-worker was OOMKilled because its 64Mi memory limit is too low, 92% sure, with the kubectl fix and the commands that verify it" width="1800" height="1063" loading="lazy">
+    <img src="/img/kubeiq-doctor-incident-dark.jpg" srcset="/img/r/kubeiq-doctor-incident-dark-1000.webp 1000w, /img/r/kubeiq-doctor-incident-dark-1800.webp 1800w" sizes="97vw" alt="KubeiQ Cluster Doctor: report-worker was OOMKilled because its 64Mi memory limit is too low, 92% sure, with the kubectl fix and the commands that verify it" width="1800" height="1063" loading="lazy">
     <figcaption><b>Cluster Doctor.</b> The troubleshooting agent: root cause, fix, exact commands, the checks that prove the fix, why it happened and how to prevent it. Investigations stream live, and every result has a shareable link.</figcaption>
   </figure>
   <div class="kq-products">
     <figure class="r">
-      <picture><source media="(max-width:900px)" srcset="/img/kubeiq-map-phone.jpg" width="612" height="460"><img src="/img/kubeiq-map-overview-dark.jpg" alt="KubeiQ Cluster Map: workloads in the kubeiq-demo namespace, broken ones outlined in red, 26 problems and 7 healthy" width="1600" height="936" loading="lazy"></picture>
+      <picture><source media="(max-width:900px)" srcset="/img/kubeiq-map-phone.jpg" width="612" height="460"><img src="/img/kubeiq-map-overview-dark.jpg" srcset="/img/r/kubeiq-map-overview-dark-800.webp 800w, /img/r/kubeiq-map-overview-dark-1600.webp 1600w" sizes="(max-width:900px) 96vw, 56vw" alt="KubeiQ Cluster Map: workloads in the kubeiq-demo namespace, broken ones outlined in red, 26 problems and 7 healthy" width="1600" height="936" loading="lazy"></picture>
       <figcaption><b>Cluster Map.</b> A live picture of a namespace: every workload, pod, service, ingress, volume claim and config reference, how they connect, and which are broken, with a one-line reason. Investigate opens Cluster Doctor on it.</figcaption>
     </figure>
     <figure class="r">
-      <picture><source media="(max-width:900px)" srcset="/img/kubeiq-manager-phone.jpg" width="980" height="860"><img src="/img/kubeiq-manager-logs-dark.jpg" alt="KubeiQ Cluster Manager: pods in kube-system with live logs for a CoreDNS pod" width="1600" height="1000" loading="lazy"></picture>
+      <picture><source media="(max-width:900px)" srcset="/img/kubeiq-manager-phone.jpg" width="980" height="860"><img src="/img/kubeiq-manager-logs-dark.jpg" srcset="/img/r/kubeiq-manager-logs-dark-800.webp 800w, /img/r/kubeiq-manager-logs-dark-1600.webp 1600w" sizes="(max-width:900px) 96vw, 40vw" alt="KubeiQ Cluster Manager: pods in kube-system with live logs for a CoreDNS pod" width="1600" height="1000" loading="lazy"></picture>
       <figcaption><b>Cluster Manager.</b> Every resource kind the cluster serves, custom resources included: YAML, events and live logs, even from the run before the last crash. Changes are opt-in, confirmed and audited.</figcaption>
     </figure>
   </div>
@@ -163,6 +163,6 @@ Environment variable DATABASE_URL is missing
   <p class="credits">© 2026 Ahmed Wagdy Mohy.</p>
 </footer>
 
-<script src="/main.js?v=6" defer></script>
+<script src="/main.js?v=7" defer></script>
 </body>
 </html>

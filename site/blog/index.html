@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blog — Ahmed Wagdy</title>
+<title>DevOps and Kubernetes Blog — Ahmed Wagdy</title>
 <meta name="description" content="Build logs, startup scripts and runbooks, and short technical notes from Ahmed Wagdy, DevOps, AI FDE and MLOps engineer in Cairo.">
-<meta property="og:title" content="Blog — Ahmed Wagdy">
+<meta property="og:title" content="DevOps and Kubernetes Blog — Ahmed Wagdy">
 <meta property="og:description" content="Build logs, startup scripts and runbooks, and short technical notes from Ahmed Wagdy, DevOps, AI FDE and MLOps engineer in Cairo.">
 <meta property="og:image" content="https://wagdy.tech/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,10 +17,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=6">
+<link rel="preload" href="/fonts/Switzer-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Switzer-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -43,8 +42,29 @@
 </header>
 
 <section class="paper idx" aria-label="Posts">
-  <div id="posts" data-src="/blog/posts.json"></div>
-  <noscript><p class="empty">The post list needs JavaScript. Browse <a class="link" href="/blog/kubeiq-build-log/">the KubeiQ build log</a> or <a class="link" href="/blog/agentic-team-from-your-phone/">the agentic team post</a> directly.</p></noscript>
+  <div id="posts">
+  <!-- posts: written by tools/build.sh -->
+  <section class="cat r" aria-labelledby="c-build-logs">
+    <div><h2 id="c-build-logs">Build logs</h2><p class="cap">How a project actually got built: decisions, dead ends, what shipped.</p></div>
+    <ul>
+      <li><a href="/blog/kubeiq-build-log/"><b>Building KubeiQ: an AI that explains why your pods break</b><span>25 Dec 2026</span><p>Rules first, model second: the decisions, the one I reversed, and what broke on the way to 0.4.0.</p></a></li>
+    </ul>
+  </section>
+  <section class="cat r" aria-labelledby="c-runbooks">
+    <div><h2 id="c-runbooks">Startup scripts &amp; runbooks</h2><p class="cap">Copy-paste setup and the steps for when things break.</p></div>
+    <ul>
+      <li class="empty">Nothing here yet.</li>
+    </ul>
+  </section>
+  <section class="cat r" aria-labelledby="c-notes">
+    <div><h2 id="c-notes">Short technical notes</h2><p class="cap">One idea, one page. Things I learned and wanted to keep.</p></div>
+    <ul>
+      <li><a href="/blog/keda-zero-to-ten/"><b>From zero to ten pods and back: KEDA on GKE</b><span>31 Dec 2026</span><p>The four settings that make a deployment disappear when idle, and why zero pods is not zero cost.</p></a></li>
+      <li><a href="/blog/agentic-team-from-your-phone/"><b>How to build an agentic team using only your phone</b><span>25 Dec 2026</span><p>Two assistants, a coding agent and a laptop at home. How a task moves, and what still breaks.</p></a></li>
+    </ul>
+  </section>
+  <!-- /posts -->
+  </div>
 </section>
 </main>
 
@@ -68,7 +88,6 @@
   <p class="credits">© 2026 Ahmed Wagdy Mohy.</p>
 </footer>
 
-<script src="/main.js?v=6" defer></script>
-<script src="/blog/blog.js" defer></script>
+<script src="/main.js?v=7" defer></script>
 </body>
 </html>

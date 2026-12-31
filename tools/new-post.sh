@@ -22,11 +22,15 @@ out = f"site/blog/{slug}/index.html"
 if os.path.exists(out): sys.exit(out + " already exists")
 date = datetime.date.today().isoformat()
 html = open("templates/post.html").read()
-for k, v in {"{{BODY}}": body, "{{TITLE}}": title, "{{SUMMARY}}": summary, "{{DATE}}": date, "{{SLUG}}": slug, "{{CATEGORY_TITLE}}": cats[cat]}.items():
+url = f"https://wagdy.tech/blog/{slug}/"
+ld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": title, "description": summary, "datePublished": date,
+  "url": url, "mainEntityOfPage": url, "image": "https://wagdy.tech/img/share.jpg",
+  "author": {"@type": "Person", "name": "Ahmed Wagdy", "url": "https://wagdy.tech/"}}, ensure_ascii=False).replace("<", "\\u003c")
+for k, v in {"{{BODY}}": body, "{{JSONLD}}": ld, "{{TITLE}}": title, "{{SUMMARY}}": summary, "{{DATE}}": date, "{{SLUG}}": slug, "{{CATEGORY_TITLE}}": cats[cat]}.items():
     html = html.replace(k, v.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;") if k in ("{{TITLE}}", "{{SUMMARY}}") else v)
 os.makedirs(os.path.dirname(out)); open(out, "w").write(html)
 idx["posts"].append({"slug": slug, "title": title, "summary": summary, "date": date, "category": cat})
 json.dump(idx, open(idx_path, "w"), indent=2, ensure_ascii=False); open(idx_path, "a").write("\n")
 print(f"Created {out}\nListed in {idx_path}\nPreview: cd site && python3 -m http.server 8000  ->  http://localhost:8000/blog/{slug}/")
 PY
-tools/sitemap.sh
+tools/build.sh

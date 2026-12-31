@@ -1,3 +1,6 @@
+@font-face{font-family:Switzer;src:url(/fonts/Switzer-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Switzer;src:url(/fonts/Switzer-Medium.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Switzer;src:url(/fonts/Switzer-Semibold.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
 /* Ahmed Wagdy — portfolio. Graphite + build-pass green, one typeface (Switzer). */
 :root{
   --bg:#0e1111;--ink:#eef1f0;--muted:#8d9794;--accent:#2fd27a;--accent-ink:#0b0e0d;

@@ -17,10 +17,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=6">
+<link rel="preload" href="/fonts/Switzer-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Switzer-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -47,7 +46,7 @@
   <div class="body">
     <div class="side r"><dl class="facts"><dt>Built with</dt><dd>Ghassan Elgendy</dd><dt>For</dt><dd>An AWS Amplify hackathon, 2026</dd><dt>Links</dt><dd><a class="link" href="https://missed-sales.amplify.app">Live app</a>, <a class="link" href="https://github.com/Ahmedwagdymohy/missed-sales">code</a></dd></dl></div>
     <div class="prose">
-<p><img src="/img/missed-sales.jpg" alt="Missed Sales: a till receipt with an extra line for the oat milk latte the shop could not sell" width="1200" height="675"></p>
+<p><img src="/img/missed-sales.jpg" srcset="/img/r/missed-sales-480.webp 480w, /img/r/missed-sales-800.webp 800w, /img/r/missed-sales-1200.webp 1200w" sizes="(max-width:900px) min(96vw,648px), 684px" alt="Missed Sales: a till receipt with an extra line for the oat milk latte the shop could not sell" width="1200" height="675"></p>
 <h2>The problem</h2>
 <p>A customer asks for oat milk. “Sorry, we don’t have it.” They leave. The till never sees that moment, so the same request can be turned away for weeks and nobody can say what it cost.</p>
 <h2>What we built</h2>
@@ -88,6 +87,6 @@
   <p class="credits">© 2026 Ahmed Wagdy Mohy.</p>
 </footer>
 
-<script src="/main.js?v=6" defer></script>
+<script src="/main.js?v=7" defer></script>
 </body>
 </html>

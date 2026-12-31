@@ -17,10 +17,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="preload" href="/fonts/Switzer-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Switzer-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=7">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Ahmed Wagdy Mohy","alternateName":"Ahmed Wagdy","url":"https://wagdy.tech/","image":"https://wagdy.tech/img/myface.jpg","jobTitle":"DevOps, AI FDE & MLOps Engineer","worksFor":{"@type":"Organization","name":"Incorta"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Cairo University"},"sameAs":["https://github.com/Ahmedwagdymohy","https://linkedin.com/in/ahmedwagdymohy"]}
 </script>
@@ -35,7 +34,7 @@
     <a class="act" href="#contact">Contact</a>
     <button type="button" class="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </nav>
-  <div class="m1"><img src="img/me-working.jpg" alt="Ahmed in glasses, typing on a laptop" width="1200" height="1600"></div>
+  <div class="m1"><img src="/img/me-working.jpg" srcset="/img/r/me-working-320.webp 320w, /img/r/me-working-480.webp 480w, /img/r/me-working-800.webp 800w, /img/r/me-working-1200.webp 1200w" sizes="(max-width:900px) 67vw, 392px" fetchpriority="high" alt="Ahmed in glasses, typing on a laptop" width="1200" height="1600"></div>
   <div class="m2 stat" data-certs><i class="pips" aria-hidden="true"></i><b>8</b><span>cloud and Kubernetes certifications</span></div>
   <div class="m4 stat"><b>3rd</b><span>of 140+ teams, DevOpsDays Cairo 2026</span></div>
   <div class="m5 term" data-ui data-shell><pre><span class="p">$</span> securityScan severity=HIGH
@@ -43,9 +42,9 @@ PASS   0 critical, 0 high
 <span class="p">$</span> kubectl get engineer ahmed
 <span class="d">NAME   ROLE       STATUS</span>
 ahmed  platform   Open to roles</pre></div>
-  <div class="m6"><img src="img/me-in-office.jpg" alt="Ahmed at his desk at Incorta, headphones on, thumbs up" width="896" height="1195"></div>
-  <div class="m3"><img src="img/myface.jpg" alt="Ahmed Wagdy in front of the Incorta sign" width="512" height="512"></div>
-  <div class="m7"><img src="img/setup.jpg" alt="Ahmed’s desk at night: three screens of code, a laptop and a ring light" width="1600" height="900"></div>
+  <div class="m6"><img src="/img/me-in-office.jpg" srcset="/img/r/me-in-office-320.webp 320w, /img/r/me-in-office-480.webp 480w, /img/r/me-in-office-896.webp 896w" sizes="(max-width:1100px) 200px, 16vw" alt="Ahmed at his desk at Incorta, headphones on, thumbs up" width="896" height="1195" loading="lazy"></div>
+  <div class="m3"><img src="/img/myface.jpg" srcset="/img/r/myface-320.webp 320w, /img/r/myface-512.webp 512w" sizes="(max-width:900px) 45vw, (max-width:1500px) 262px, 16vw" alt="Ahmed Wagdy in front of the Incorta sign" width="512" height="512"></div>
+  <div class="m7"><img src="/img/setup.jpg" srcset="/img/r/setup-480.webp 480w, /img/r/setup-800.webp 800w, /img/r/setup-1200.webp 1200w, /img/r/setup-1600.webp 1600w" sizes="(max-width:900px) 79vw, 48vw" alt="Ahmed’s desk at night: three screens of code, a laptop and a ring light" width="1600" height="900"></div>
 </div>
 
 <main id="top">
@@ -58,7 +57,7 @@ ahmed  platform   Open to roles</pre></div>
       <a class="link" href="/cv">Read my CV</a>
     </div>
   </div>
-  <h1><span class="ln"><span>A year in</span></span><span class="ln"><span>production</span></span></h1>
+  <h1><span class="ln"><span>A year in</span></span> <span class="ln"><span>production</span></span></h1>
 </header>
 
 <!-- figures -->
@@ -82,6 +81,7 @@ ahmed  platform   Open to roles</pre></div>
     <p class="kq-lede r">My open-source, self-hosted AI for Kubernetes. It finds why a workload broke and gives you the exact command that fixes it.</p>
     <div class="kq-actions r">
       <a class="btn" href="/projects/kubeiq/" data-more>Learn more<span class="vh"> about KubeiQ</span></a>
+      <a class="link" href="https://kubeiq.wagdy.tech/">Website</a>
       <a class="link" href="https://github.com/Ahmedwagdymohy/KubeiQ">GitHub</a>
     </div>
   </div>
@@ -138,7 +138,7 @@ ahmed  platform   Open to roles</pre></div>
 <!-- AI platform -->
 <section class="paper-2 ch-ai" aria-labelledby="h-ai">
   <aside class="r">
-    <img src="img/me-in-office.jpg" alt="Ahmed at his desk at Incorta" width="896" height="1195" loading="lazy">
+    <img src="/img/me-in-office.jpg" srcset="/img/r/me-in-office-320.webp 320w, /img/r/me-in-office-480.webp 480w, /img/r/me-in-office-896.webp 896w" sizes="(max-width:900px) 96vw, 31vw" alt="Ahmed at his desk at Incorta" width="896" height="1195" loading="lazy">
     <p class="cap">Incorta, New Cairo. DevOps, platform and MLOps since August 2025.</p>
   </aside>
   <h2 id="h-ai" class="r">The internal AI platform</h2>
@@ -151,7 +151,7 @@ ahmed  platform   Open to roles</pre></div>
 <!-- platform & devops -->
 <section class="blockpage ch-platform" aria-labelledby="h-plat">
   <figure data-open>
-    <img data-parallax src="img/setup.jpg" alt="Ahmed’s home desk at night, terminal and editor open across three screens" width="1600" height="900" loading="lazy">
+    <img data-parallax src="/img/setup.jpg" srcset="/img/r/setup-480.webp 480w, /img/r/setup-800.webp 800w, /img/r/setup-1200.webp 1200w, /img/r/setup-1600.webp 1600w" sizes="(max-width:900px) 991px, (max-width:1300px) 1322px, 100vw" alt="Ahmed’s home desk at night, terminal and editor open across three screens" width="1600" height="900" loading="lazy">
     <figcaption>Where the evening shift happens.</figcaption>
   </figure>
   <div class="items">
@@ -197,7 +197,7 @@ securityScan(
 <!-- sandbox siege -->
 <section class="blockpage ch-siege" id="siege" aria-labelledby="h-siege">
   <div class="side r">
-    <img src="img/devopsdays-winning.jpg" alt="Ahmed and a teammate holding the DevOpsDays Cairo 2026 third-place cheque for 50,000 EGP" width="1200" height="1600" loading="lazy">
+    <img src="/img/devopsdays-winning.jpg" srcset="/img/r/devopsdays-winning-480.webp 480w, /img/r/devopsdays-winning-800.webp 800w, /img/r/devopsdays-winning-1200.webp 1200w" sizes="(max-width:900px) 96vw, 39vw" alt="Ahmed and a teammate holding the DevOpsDays Cairo 2026 third-place cheque for 50,000 EGP" width="1200" height="1600" loading="lazy">
     <p class="cap">DevOpsDays Cairo 2026, third place in the student track, team Fo2 El-Sa7ab.</p>
   </div>
   <div>
@@ -248,7 +248,7 @@ securityScan(
     <p class="r">Five teams in two years, from a brokerage in Cairo to a health company in the United States.</p>
   </div>
   <div class="rows">
-    <div class="side r"><img src="img/myface.jpg" alt="Ahmed at Incorta’s office" width="512" height="512" loading="lazy"></div>
+    <div class="side r"><img src="/img/myface.jpg" srcset="/img/r/myface-320.webp 320w, /img/r/myface-512.webp 512w" sizes="38vw" alt="Ahmed at Incorta’s office" width="512" height="512" loading="lazy"></div>
     <table class="r">
       <caption class="vh">Work history</caption>
       <tr><td><b>Incorta</b><span>New Cairo</span></td><td>DevOps, Platform &amp; MLOps Engineer. On the team building the product’s AI Gateway. Also the internal AI platform, GPU nodes, agents, the security gate and production Kubernetes.<i class="when" style="--a:10;--b:27" aria-hidden="true"></i></td><td>Aug 2025 – now</td></tr>
@@ -267,7 +267,7 @@ securityScan(
     <p class="r">Projects that started as questions: what does a shop never sell, and how far down can a cluster scale?</p>
   </div>
   <div class="missed r">
-    <img src="img/missed-sales.jpg" alt="Missed Sales: a till receipt with an extra line for the oat milk latte the shop could not sell" width="1200" height="675" loading="lazy">
+    <img src="/img/missed-sales.jpg" srcset="/img/r/missed-sales-480.webp 480w, /img/r/missed-sales-800.webp 800w, /img/r/missed-sales-1200.webp 1200w" sizes="(max-width:900px) 96vw, 46vw" alt="Missed Sales: a till receipt with an extra line for the oat milk latte the shop could not sell" width="1200" height="675" loading="lazy">
     <div class="missed-t"><h3>Missed Sales</h3><p>A till records what you sold. This records what customers asked for and didn’t get.</p><div class="more"><a class="btn" href="/projects/missed-sales/" data-more>Learn more<span class="vh"> about Missed Sales</span></a><a class="link" href="https://missed-sales.amplify.app">Open the app</a></div></div>
   </div>
   <ul class="proj">
@@ -291,8 +291,8 @@ securityScan(
     </div>
   </div>
   <div class="pics">
-    <figure class="r"><img src="img/events-attended.jpg" alt="A Kubernetes talk in a glass-walled meeting room, the audience in white chairs" width="900" height="1600" loading="lazy"><figcaption class="cap">A community Kubernetes meetup in Cairo.</figcaption></figure>
-    <figure class="r"><img src="img/cairo-university-after-sunset.jpg" alt="Cairo University’s dome and clock tower lit at night" width="1200" height="670" loading="lazy"><figcaption class="cap">Cairo University, Faculty of Engineering. Class of 2026, GPA 3.1.</figcaption></figure>
+    <figure class="r"><img src="/img/events-attended.jpg" srcset="/img/r/events-attended-480.webp 480w, /img/r/events-attended-900.webp 900w" sizes="(max-width:900px) 96vw, 39vw" alt="A Kubernetes talk in a glass-walled meeting room, the audience in white chairs" width="900" height="1600" loading="lazy"><figcaption class="cap">A community Kubernetes meetup in Cairo.</figcaption></figure>
+    <figure class="r"><img src="/img/cairo-university-after-sunset.jpg" srcset="/img/r/cairo-university-after-sunset-480.webp 480w, /img/r/cairo-university-after-sunset-800.webp 800w, /img/r/cairo-university-after-sunset-1200.webp 1200w" sizes="(max-width:900px) 108vw, 63vw" alt="Cairo University’s dome and clock tower lit at night" width="1200" height="670" loading="lazy"><figcaption class="cap">Cairo University, Faculty of Engineering. Class of 2026, GPA 3.1.</figcaption></figure>
   </div>
   <div class="row2">
     <div class="lead-col r"><h3>The record</h3><p>Certifications earned alongside full-time work, and the competitions that tested them. Underlined ones open the badge on Credly.</p></div>
@@ -365,6 +365,6 @@ securityScan(
   <p class="credits">© 2026 Ahmed Wagdy Mohy. Photo of Cairo University via Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Cairo_University_after_sunset.JPG">Faris knight, CC BY-SA 3.0</a>.</p>
 </footer>
 
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=7" defer></script>
 </body>
 </html>

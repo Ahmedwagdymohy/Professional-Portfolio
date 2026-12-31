@@ -1,6 +1,6 @@
 # Adding to the site (admin guide)
 
-No build step. Everything under `site/` is served as-is by Cloudflare Pages; pushing to `main` deploys.
+No build step on deploy. Everything under `site/` is served as-is by Cloudflare Pages; pushing to `main` deploys.
 
 ## Add a blog post (about 2 minutes)
 
@@ -10,7 +10,7 @@ tools/new-post.sh my-post-slug "My post title" build-logs "One-line summary for 
 ```
 
 This copies `templates/post.html` to `site/blog/my-post-slug/index.html` and adds an entry to `site/blog/posts.json`
-(that file is the single source for the `/blog` index, newest first within each category).
+(that file is the source for the `/blog` list, newest first within each category).
 
 1. Open the new `index.html`, write inside `<div class="prose">`. Allowed: `h2`, `p`, `ul/ol`, `<code>`, `blockquote`, images (`<img src="/img/..">`)
    and code blocks: `<div class="term" data-ui><pre><code>...</code></pre></div>`.
@@ -19,7 +19,8 @@ This copies `templates/post.html` to `site/blog/my-post-slug/index.html` and add
 
 Placeholder posts carry `<meta name="robots" content="noindex">`: delete that line when a post is final.
 To hide a post from the index without deleting it, add `"draft": true` to its entry in `posts.json`.
-After publishing a draft or adding any page, run `tools/sitemap.sh` to refresh `site/sitemap.xml` (it skips noindex pages).
+After editing `posts.json`, publishing a draft or adding any page, run `tools/build.sh`. It rewrites the list on `/blog` and `site/sitemap.xml` (drafts and noindex pages are skipped).
+If you change a post's title, summary or date, change its `application/ld+json` block too.
 To add a category, add an entry to `categories` in `posts.json`.
 
 ## Other pages
