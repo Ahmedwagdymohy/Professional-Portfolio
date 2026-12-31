@@ -19,6 +19,7 @@ This copies `templates/post.html` to `site/blog/my-post-slug/index.html` and add
 
 Placeholder posts carry `<meta name="robots" content="noindex">`: delete that line when a post is final.
 To hide a post from the index without deleting it, add `"draft": true` to its entry in `posts.json`.
+After publishing a draft or adding any page, run `tools/sitemap.sh` to refresh `site/sitemap.xml` (it skips noindex pages).
 To add a category, add an entry to `categories` in `posts.json`.
 
 ## Other pages
