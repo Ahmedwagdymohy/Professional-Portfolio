@@ -758,10 +758,3 @@ html{scroll-padding-top:24px}
 .prose .flow b{font-size:var(--lead);font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .prose .flow span{font-size:var(--small);line-height:1.35}
 @media (max-width:900px){.prose .flow{grid-template-columns:1fr}.prose .flow li{min-height:0;padding:14px 16px;gap:4px}}
-
-/* Skills page: same list treatment as the index, without links. */
-.idx .skills li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:20px 18px}
-.idx .skills li:nth-child(odd){background:var(--paper-2)}
-.idx .skills li b{font-size:var(--lead);font-weight:600;letter-spacing:-.02em;line-height:1.2}
-.idx .skills li span{color:var(--paper-muted);font-size:var(--small);white-space:nowrap;align-self:start}
-.idx .skills li p{grid-column:1/-1;color:var(--paper-muted)}
