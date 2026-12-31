@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From zero to ten pods and back: KEDA on GKE — Ahmed Wagdy</title>
+<meta name="description" content="The four settings that make a deployment disappear when idle, and why zero pods is not zero cost.">
+<meta property="og:title" content="From zero to ten pods and back: KEDA on GKE — Ahmed Wagdy">
+<meta property="og:description" content="The four settings that make a deployment disappear when idle, and why zero pods is not zero cost.">
+<meta property="og:image" content="https://wagdy.tech/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wagdy.tech/blog/keda-zero-to-ten/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://wagdy.tech/blog/keda-zero-to-ten/">
+<meta name="theme-color" content="#0e1111">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=6">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="subbar">
+  <nav class="bar" aria-label="Main">
+    <a class="wm" href="/">Ahmed Wagdy</a>
+    <div class="tab" id="site-nav"><a href="/#kubeiq">KubeiQ</a><a href="/#work">Work</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a><a href="/#experience">Experience</a><a href="/#letters">Letters</a></div>
+    <a class="act" href="#contact">Contact</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </nav>
+</div>
+
+<main id="top">
+<header class="title entry">
+  <div>
+    <p class="stand">The four settings that make a deployment disappear when idle, and why zero pods is not zero cost.</p>
+    <p class="meta"><a class="link" href="/blog">Blog</a> · Short technical notes · <time datetime="2026-12-31">2026-12-31</time></p>
+  </div>
+  <h1><span class="ln"><span>From zero to ten pods and back: KEDA on GKE</span></span></h1>
+</header>
+
+<article class="paper post" aria-label="From zero to ten pods and back: KEDA on GKE">
+  <div class="body">
+    <div class="side r"><p>Ahmed Wagdy<br>DevOps, AI FDE and MLOps engineer, Cairo</p></div>
+    <div class="prose">
+<p>A worker that waits for messages spends most of its life waiting. I wanted to see how far down a deployment could go when there was nothing to do, and how quickly it could come back. The answer was zero, and under six seconds.</p>
+
+<h2>The setup</h2>
+<p>Messages go to a Pub/Sub topic on Google Cloud. KEDA watches the subscription and sets the size of one deployment on GKE, which runs a public demo image that reads the messages. Terraform builds the network, the private cluster and the node pools.</p>
+
+<h2>Four numbers do the work</h2>
+<div class="term" data-ui><pre><code>pollingInterval: 2
+cooldownPeriod: 20
+minReplicaCount: 0
+maxReplicaCount: 10</code></pre></div>
+<ul>
+<li><b>Poll every 2 seconds.</b> KEDA’s default is 30. For a demo about speed, that wait would be most of the result.</li>
+<li><b>Cool down for 20 seconds.</b> The default is 300. It is how long KEDA waits after the last activity before it goes back to zero.</li>
+<li><b>Between zero and ten pods.</b> The target is one waiting message per pod, so a small flood reaches the ceiling at once.</li>
+</ul>
+
+<h2>What happened</h2>
+<p>The test script publishes 20 messages at a time, in a loop.</p>
+<ul>
+<li>The first pod started in under 6 seconds.</li>
+<li>Ten pods were running in under 15 seconds.</li>
+<li>With the script stopped, it was back to zero in about 20 seconds, which is the cooldown.</li>
+</ul>
+
+<h2>Zero pods is not zero cost</h2>
+<p>The deployment scales to zero. The cluster under it does not. The general node pool has a fixed size, so its machines keep running with no pods of mine on them, and so does the control plane. Scaling to zero pays off when other work can use that space, or when the nodes can go away too.</p>
+
+<h2>What I would change for production</h2>
+<p>These settings are tuned to look fast. Real work needs a longer cooldown, so a short gap between messages doesn’t throw away warm pods, and a target based on how many messages one pod can really handle.</p>
+<p><a class="btn" href="https://github.com/Ahmedwagdymohy/Event-driven-autoscaling-KEDA-GKE">View the code on GitHub</a></p>
+
+    </div>
+  </div>
+</article>
+</main>
+
+<footer id="contact">
+  <div class="cta">
+    <h2 class="r">Tell me about your system</h2>
+    <p class="r">Open to platform, DevOps and MLOps roles, remote or in Cairo.</p>
+    <div class="actions r">
+      <a class="btn" href="mailto:ahmedwagdymohy@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20role">ahmedwagdymohy@gmail.com</a>
+      <a class="link" href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a>
+      <a class="link" href="/cv">CV (PDF)</a>
+    </div>
+  </div>
+  <div class="fcols">
+    <div><span>Write</span><a href="mailto:ahmedwagdymohy@gmail.com">ahmedwagdymohy@gmail.com</a></div>
+    <div><span>Call</span><a href="tel:+201003207939">+20 10032 07939</a></div>
+    <div><span>Elsewhere</span><a href="https://github.com/Ahmedwagdymohy">GitHub</a><a href="https://linkedin.com/in/ahmedwagdymohy">LinkedIn</a></div>
+    <div><span>Pages</span><a href="/">Home</a><a href="/cv">CV</a><a href="/projects">Projects</a><a href="/blog">Blog</a><a href="/scripts">Scripts</a></div>
+  </div>
+  <svg class="wordmark" viewBox="0 0 1000 146" role="img" aria-label="Ahmed Wagdy"><text x="0" y="108" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Switzer, sans-serif" font-weight="600" font-size="150" letter-spacing="-6" fill="currentColor">Ahmed Wagdy</text></svg>
+  <p class="credits">© 2026 Ahmed Wagdy Mohy.</p>
+</footer>
+
+<script src="/main.js?v=6" defer></script>
+</body>
+</html>

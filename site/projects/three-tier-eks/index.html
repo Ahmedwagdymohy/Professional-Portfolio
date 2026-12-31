@@ -45,17 +45,18 @@
 
 <article class="paper post" aria-label="Three-tier app on EKS">
   <div class="body">
-    <div class="side r"><dl class="facts"><dt>Stack</dt><dd>AWS EKS, RDS (PostgreSQL), Application Load Balancer, React, Flask, NGINX, Docker</dd><dt>Code</dt><dd><a class="link" href="https://github.com/Ahmedwagdymohy/3-Tier-Application-On-AWS-EKS">On GitHub</a></dd></dl></div>
+    <div class="side r"><dl class="facts"><dt>Stack</dt><dd>AWS EKS, RDS (PostgreSQL), Application Load Balancer, React, Flask, NGINX, Docker</dd><dt>Code</dt><dd><a class="link" href="https://github.com/Ahmedwagdymohy/3-Tier-Application-On-AWS-EKS">On GitHub</a></dd><dt>Based on</dt><dd><a class="link" href="https://github.com/akhileshmishrabiz/kubernetes-zero-to-hero/tree/main/3-tier-app-eks">Akhilesh Mishra’s 3-tier-app-eks</a>, MIT licence</dd></dl></div>
     <div class="prose">
 <h2>What it is</h2>
-<p>A web app that teaches DevOps through quizzes on Kubernetes, AWS, Docker, Jenkins and Linux. The quizzes are simple on purpose: the point is running all three tiers properly on Kubernetes.</p>
+<p>A web app that teaches DevOps through quizzes on Kubernetes, AWS, Docker, Jenkins and Linux. The app and its manifests are Akhilesh Mishra’s open-source project. I used it to learn how three tiers run on EKS.</p>
 <h2>How a request travels</h2>
 <p>An Application Load Balancer takes the request and an ingress sends it to the right service. React is served by NGINX, the API is Flask, and the data lives in PostgreSQL on RDS, outside the cluster.</p>
-<h2>What broke, and why</h2>
+<h2>Where it breaks, and why</h2>
+<p>Three failures to know about in this setup, all covered in the repository’s troubleshooting guide.</p>
 <ul>
-<li><b>The API couldn’t reach the database.</b> The RDS security group didn’t allow the EKS nodes in on port 5432.</li>
-<li><b>The page couldn’t reach the API.</b> NGINX in the frontend container now forwards /api to the backend.</li>
-<li><b>The load balancer called the backend unhealthy.</b> It was checking a path the API didn’t serve, so the check moved to one that exists.</li>
+<li><b>The API can’t reach the database.</b> The RDS security group has to let the EKS nodes in on port 5432. The Terraform in the repository opens that port to any address. The database isn’t publicly accessible, but the rule should still be narrowed to the nodes.</li>
+<li><b>The page can’t reach the API.</b> The browser needs one address for both, so NGINX in the frontend container forwards /api to the backend.</li>
+<li><b>The load balancer calls the backend unhealthy.</b> The health check asks for /, which the API doesn’t serve. The manifests still ship with that path; the fix is to point the check at one that exists, such as /api/topics.</li>
 </ul>
     </div>
   </div>

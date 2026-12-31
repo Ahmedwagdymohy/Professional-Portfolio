@@ -30,6 +30,13 @@
       "summary": "Two assistants, a coding agent and a laptop at home. How a task moves, and what still breaks.",
       "date": "2026-12-25",
       "category": "notes"
+    },
+    {
+      "slug": "keda-zero-to-ten",
+      "title": "From zero to ten pods and back: KEDA on GKE",
+      "summary": "The four settings that make a deployment disappear when idle, and why zero pods is not zero cost.",
+      "date": "2026-12-31",
+      "category": "notes"
     }
   ]
 }
